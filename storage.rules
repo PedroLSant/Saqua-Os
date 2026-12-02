@@ -1,0 +1,18 @@
+rules_version = '2';
+// Regras do Firebase Storage do SaquaOs: anexos do chat cliente <-> desenvolvedor.
+// Publicar com:  firebase deploy --only storage
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /chats_os/{osId}/{arquivo=**} {
+      // só o cliente e o desenvolvedor daquele projeto (lidos da conversa no Firestore)
+      function participante() {
+        let chat = firestore.get(/databases/(default)/documents/chats_os/$(osId)).data;
+        return request.auth != null
+          && (chat.clienteId == request.auth.uid || chat.devId == request.auth.uid);
+      }
+      allow read: if participante();
+      allow create: if participante() && request.resource.size < 25 * 1024 * 1024;
+      allow update, delete: if false;
+    }
+  }
+}

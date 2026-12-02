@@ -1,0 +1,9 @@
+{
+  "name": "SaquaOS",
+  "short_name": "SaquaOS",
+  "start_url": "/inicio/inicio.html",
+  "display": "standalone",
+  "background_color": "#050505",
+  "theme_color": "#4950bc",
+  "icons": [{ "src": "/inicio/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

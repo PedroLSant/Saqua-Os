@@ -1,0 +1,406 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: radial-gradient(circle at center, #111 0%, #050505 100%);
+  color: white;
+  overflow-x: hidden;
+}
+
+.btn-voltar {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+  color: white;
+  padding: 10px 16px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 14px;
+  border: 1px solid rgba(255,255,255,0.1);
+  transition: 0.3s;
+  z-index: 1000;
+}
+.btn-voltar:hover {
+  background: white;
+  color: black;
+}
+
+/* FUNDO */
+.fundo { position: fixed; width: 100%; height: 100%; z-index: -1; filter: blur(1px); }
+.fundo svg { width: 100%; height: 100%; }
+.line { fill: none; stroke: rgba(255,255,255,0.05); stroke-width: 1.5; stroke-dasharray: 1000; animation: moveLine linear infinite; }
+.line:nth-child(1) { animation-duration: 6s; }
+.line:nth-child(2) { animation-duration: 8s; }
+.line:nth-child(3) { animation-duration: 10s; }
+.line:nth-child(4) { animation-duration: 12s; }
+@keyframes moveLine { 0% { stroke-dashoffset: 1000; } 100% { stroke-dashoffset: -1000; } }
+
+.oculto { display: none !important; }
+
+/* ===== PAGE LAYOUT ===== */
+.pagamento-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 70px 20px 40px;
+}
+
+.pagamento-container {
+  display: flex;
+  gap: 24px;
+  max-width: 880px;
+  width: 100%;
+}
+
+/* ===== RESUMO (ESQUERDA) ===== */
+.resumo-lado {
+  flex: 1;
+  min-width: 280px;
+}
+.resumo-lado h2 {
+  font-size: 18px;
+  margin: 0 0 16px;
+  color: rgba(255,255,255,0.6);
+  font-weight: 600;
+}
+
+.resumo-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.resumo-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 10px 0;
+  gap: 12px;
+}
+.resumo-label {
+  font-size: 13px;
+  color: rgba(255,255,255,0.4);
+  font-weight: 500;
+  min-width: 70px;
+  flex-shrink: 0;
+}
+.resumo-valor-txt {
+  font-size: 14px;
+  color: #e2e8f0;
+  text-align: right;
+}
+.resumo-desc {
+  font-size: 13px;
+  color: rgba(255,255,255,0.5);
+  max-width: 180px;
+  word-break: break-word;
+}
+
+.resumo-divider {
+  height: 1px;
+  background: rgba(255,255,255,0.08);
+  margin: 8px 0;
+}
+
+.resumo-total {
+  padding-top: 14px;
+}
+.resumo-total .resumo-label {
+  font-size: 15px;
+  color: rgba(255,255,255,0.7);
+  font-weight: 700;
+}
+.resumo-valor-destaque {
+  font-size: 22px;
+  font-weight: 800;
+  color: #6c8cff;
+}
+
+/* ===== PAGAMENTO (DIREITA) ===== */
+.pagamento-lado {
+  flex: 1.2;
+  min-width: 320px;
+}
+.pagamento-lado h2 {
+  font-size: 18px;
+  margin: 0 0 16px;
+  color: rgba(255,255,255,0.6);
+  font-weight: 600;
+}
+
+/* TABS */
+.metodo-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.tab-btn {
+  flex: 1;
+  padding: 13px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.03);
+  color: rgba(255,255,255,0.5);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: inherit;
+}
+.tab-btn:hover { border-color: rgba(255,255,255,0.2); }
+.tab-btn.ativo {
+  background: rgba(108,140,255,0.1);
+  border-color: rgba(108,140,255,0.4);
+  color: #6c8cff;
+}
+.tab-icone { font-size: 16px; }
+
+/* ===== PIX ===== */
+.pix-box {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  padding: 24px;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.pix-instrucao {
+  font-size: 14px;
+  color: rgba(255,255,255,0.5);
+  margin: 0 0 16px;
+}
+
+.qr-wrapper {
+  display: inline-block;
+  background: white;
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 16px;
+}
+.qr-wrapper img {
+  width: 180px;
+  height: 180px;
+  display: block;
+}
+
+.pix-codigo-area {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+.pix-input {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(0,0,0,0.4);
+  color: rgba(255,255,255,0.5);
+  font-size: 11px;
+  font-family: monospace;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.btn-copiar {
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(108,140,255,0.3);
+  background: rgba(108,140,255,0.1);
+  color: #6c8cff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+  font-family: inherit;
+}
+.btn-copiar:hover { background: rgba(108,140,255,0.2); }
+
+.pix-aviso {
+  font-size: 12px;
+  color: rgba(255,255,255,0.3);
+  margin: 14px 0 0;
+}
+
+/* ===== CARTÃO ===== */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+form label {
+  font-size: 12px;
+  color: rgba(255,255,255,0.4);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: -4px;
+}
+
+input, select {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(0,0,0,0.4);
+  color: white;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s;
+}
+input:focus, select:focus { border-color: rgba(108,140,255,0.4); }
+
+select {
+  cursor: pointer;
+}
+
+.linha-campos {
+  display: flex;
+  gap: 12px;
+}
+.linha-campos > div { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+
+/* ===== BOTÃO PAGAR ===== */
+.botao-pagar {
+  background: #fff;
+  color: #000;
+  padding: 15px 24px;
+  border-radius: 10px;
+  border: none;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  margin-top: 8px;
+  font-family: inherit;
+}
+.botao-pagar:hover {
+  transform: scale(1.02);
+  box-shadow: 0 4px 20px rgba(255,255,255,0.1);
+}
+.botao-pagar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ===== CONFIRMAÇÃO ===== */
+.confirmacao {
+  text-align: center;
+  padding: 50px 20px;
+}
+.check-icon {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: rgba(104,211,145,0.1);
+  color: #68d391;
+  font-size: 34px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 22px;
+  border: 2px solid rgba(104,211,145,0.25);
+}
+.confirmacao h2 {
+  font-size: 22px;
+  margin: 0 0 10px;
+}
+.confirmacao p {
+  color: rgba(255,255,255,0.45);
+  font-size: 14px;
+  max-width: 340px;
+  margin: 0 auto 24px;
+  line-height: 1.6;
+}
+
+.vazio-msg {
+  color: rgba(255,255,255,0.3);
+  text-align: center;
+  padding: 20px;
+  font-size: 14px;
+}
+
+/* ===== RESPONSIVO ===== */
+@media (max-width: 768px) {
+  .pagamento-container {
+    flex-direction: column;
+  }
+  .resumo-lado, .pagamento-lado {
+    min-width: unset;
+  }
+  .qr-wrapper img {
+    width: 150px;
+    height: 150px;
+  }
+}
+
+/* ===== NOVA ETAPA: PREMIUM, FORMA DE PAGAMENTO, DETALHAMENTO ===== */
+.pagamento-container { max-width: 1000px; align-items: flex-start; }
+.pagamento-lado { flex: 1.25; }
+.pagamento-lado h2 { margin-bottom: 14px; }
+.sec-titulo { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: rgba(255,255,255,0.45); font-weight: 700; margin: 24px 0 10px; }
+
+/* detalhamento do valor */
+
+/* premium */
+.premium-card { position: relative; display: flex; gap: 14px; align-items: flex-start; padding: 18px; border-radius: 16px; cursor: pointer; background: linear-gradient(160deg, rgba(167,139,250,.10), rgba(108,140,255,.05)); border: 1px solid rgba(167,139,250,.28); transition: border-color .2s, box-shadow .2s, background .2s; }
+.premium-card:hover { border-color: rgba(167,139,250,.6); }
+.premium-card.ativo { border-color: #a78bfa; box-shadow: 0 0 0 1px rgba(167,139,250,.5), 0 14px 40px rgba(124,92,255,.18); background: linear-gradient(160deg, rgba(167,139,250,.2), rgba(108,140,255,.08)); }
+.premium-card input { position: absolute; opacity: 0; pointer-events: none; }
+.premium-corpo { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.premium-topo { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.premium-selo { font-size: 15px; font-weight: 800; color: #e9e2ff; }
+.premium-preco { font-size: 15px; font-weight: 800; color: #c4b5fd; }
+.premium-sub { font-size: 13px; color: rgba(255,255,255,.55); }
+.premium-lista { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.premium-lista li { position: relative; padding-left: 22px; font-size: 13px; color: rgba(255,255,255,.8); line-height: 1.4; }
+.premium-lista li::before { content: "✓"; position: absolute; left: 0; color: #a78bfa; font-weight: 800; }
+.premium-check { flex-shrink: 0; width: 24px; height: 24px; border-radius: 7px; border: 2px solid rgba(255,255,255,.25); display: flex; align-items: center; justify-content: center; transition: all .15s; margin-top: 2px; }
+.premium-card.ativo .premium-check { background: #a78bfa; border-color: #a78bfa; }
+.premium-card.ativo .premium-check::after { content: "✓"; color: #fff; font-size: 14px; font-weight: 800; }
+.premium-card:has(input:focus-visible) { outline: 2px solid #a78bfa; outline-offset: 2px; }
+
+/* forma de pagamento */
+
+.forma-detalhe { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+.forma-detalhe label { font-size: 12px; color: rgba(255,255,255,0.4); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.forma-detalhe select { width: 100%; }
+.forma-detalhe select option { color: #111; }
+
+.ta-linha2 { font-size: 12.5px; color: rgba(255,255,255,0.5); margin-top: 3px; }
+
+.metodo-aviso { font-size: 12.5px; color: #f6c26b; margin: -8px 0 14px; }
+.tab-btn:disabled { opacity: .35; cursor: not-allowed; }
+.pix-valor { font-size: 14px; color: rgba(255,255,255,0.6); margin: 0 0 10px; } .pix-valor strong { color: #8aa2ff; font-size: 18px; }
+
+/* ===== FORMA DE PAGAMENTO (lista vertical, sem sobreposição) ===== */
+.forma-lista { display: flex; flex-direction: column; gap: 10px; }
+.forma-opcao { position: relative; display: flex; align-items: center; gap: 14px; padding: 15px 16px; border-radius: 14px; cursor: pointer; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); transition: border-color .15s, background .15s, box-shadow .15s; }
+.forma-opcao input { position: absolute; opacity: 0; pointer-events: none; width: 0; height: 0; padding: 0; border: 0; }
+.forma-opcao:hover { border-color: rgba(108,140,255,0.45); }
+.forma-radio { flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.3); display: flex; align-items: center; justify-content: center; transition: border-color .15s; }
+.forma-radio::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #6c8cff; transform: scale(0); transition: transform .15s; }
+.forma-texto { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.forma-texto b { font-size: 15px; color: #fff; font-weight: 700; }
+.forma-texto small { font-size: 12.5px; line-height: 1.4; color: rgba(255,255,255,0.5); font-weight: 400; }
+.forma-opcao:has(input:checked) { background: rgba(108,140,255,0.12); border-color: #6c8cff; box-shadow: 0 0 0 1px rgba(108,140,255,0.35); }
+.forma-opcao:has(input:checked) .forma-radio { border-color: #6c8cff; }
+.forma-opcao:has(input:checked) .forma-radio::after { transform: scale(1); }
+.forma-opcao:has(input:focus-visible) { outline: 2px solid #6c8cff; outline-offset: 2px; }
+
+.forma-detalhe { margin-top: 12px; padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 8px; }
+.forma-detalhe label { font-size: 12px; color: rgba(255,255,255,0.45); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+.forma-detalhe select { width: 100%; box-sizing: border-box; appearance: none; -webkit-appearance: none; padding-right: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23ffffff' stroke-opacity='.6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; }
+.forma-detalhe select option { color: #111; }
+
+.metodo-tabs { margin-top: 4px; }

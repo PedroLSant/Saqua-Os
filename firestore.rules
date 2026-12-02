@@ -1,0 +1,197 @@
+rules_version = '2';
+// Regras de segurança do SaquaOs — cliente, desenvolvedor e administrador.
+// Publicar com:  firebase deploy --only firestore:rules
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function userPath(uid) { return /databases/$(database)/documents/usuarios/$(uid); }
+    function myRole() {
+      return exists(userPath(request.auth.uid)) ? get(userPath(request.auth.uid)).data.role : null;
+    }
+    // O dono da plataforma entra com uma conta real do Firebase (saquaos7@gmail.com).
+    function isAdmin() {
+      return signedIn() && (myRole() == 'admin' || request.auth.token.email == 'saquaos7@gmail.com');
+    }
+    function isDev() { return signedIn() && myRole() == 'dev'; }
+
+    // ---------- usuários ----------
+    match /usuarios/{uid} {
+      // o próprio usuário, o admin, ou qualquer logado vendo o perfil público de um dev
+      allow read: if signedIn() && (request.auth.uid == uid || resource.data.role == 'dev' || isAdmin());
+      // ninguém cria conta já como admin
+      allow create: if signedIn() && request.auth.uid == uid && request.resource.data.role in ['cliente', 'dev'];
+      // o usuário edita seus dados, mas não troca o próprio papel
+      allow update: if signedIn() && ((request.auth.uid == uid && request.resource.data.role == resource.data.role) || isAdmin());
+    }
+
+    // ---------- pedidos ----------
+    match /ordens_servico/{osId} {
+      allow read: if signedIn() && (
+        isAdmin() ||
+        resource.data.clienteId == request.auth.uid ||
+        resource.data.devId == request.auth.uid ||
+        // devs enxergam os pedidos que ainda não têm desenvolvedor
+        (isDev() && resource.data.status == 'pendente' && resource.data.devId == null)
+      );
+      allow create: if signedIn() && request.resource.data.clienteId == request.auth.uid;
+      allow update: if isAdmin() ||
+        // dev aceitando um projeto livre (nunca o próprio pedido)
+        (isDev()
+          && resource.data.devId == null && resource.data.status == 'pendente'
+          && resource.data.clienteId != request.auth.uid
+          && request.resource.data.devId == request.auth.uid
+          && request.resource.data.status == 'em_andamento'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['devId', 'devNome', 'status', 'aceitoEm'])) ||
+        // dev responsável concluindo o projeto
+        (resource.data.devId == request.auth.uid
+          && resource.data.status == 'em_andamento'
+          && request.resource.data.status == 'concluido'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']));
+    }
+
+    // ---------- chat privado cliente <-> dev (id = id do pedido) ----------
+    match /chats_os/{osId} {
+      allow read: if signedIn() && (isAdmin() || resource.data.clienteId == request.auth.uid || resource.data.devId == request.auth.uid);
+      // criado pelo dev na mesma transação em que aceita o projeto
+      allow create: if isDev()
+        && request.resource.data.devId == request.auth.uid
+        && getAfter(/databases/$(database)/documents/ordens_servico/$(osId)).data.devId == request.auth.uid
+        && get(/databases/$(database)/documents/ordens_servico/$(osId)).data.clienteId == request.resource.data.clienteId;
+      allow update: if signedIn()
+        && (resource.data.clienteId == request.auth.uid || resource.data.devId == request.auth.uid)
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['ultimaMensagem', 'ultimoTimestamp', 'naoLidoCliente', 'naoLidoDev']);
+
+      match /mensagens/{msgId} {
+        allow read: if signedIn() && (isAdmin()
+          || get(/databases/$(database)/documents/chats_os/$(osId)).data.clienteId == request.auth.uid
+          || get(/databases/$(database)/documents/chats_os/$(osId)).data.devId == request.auth.uid);
+        // getAfter: a primeira mensagem nasce junto com a conversa
+        allow create: if signedIn()
+          && request.resource.data.autorId == request.auth.uid
+          && (getAfter(/databases/$(database)/documents/chats_os/$(osId)).data.clienteId == request.auth.uid
+              || getAfter(/databases/$(database)/documents/chats_os/$(osId)).data.devId == request.auth.uid);
+        allow update, delete: if false;
+      }
+    }
+
+    // ---------- avaliações (id = id do pedido: uma por projeto, imutável) ----------
+    match /avaliacoes/{avalId} {
+      allow read: if signedIn() && (isAdmin() || resource.data.clienteId == request.auth.uid || resource.data.devId == request.auth.uid);
+      allow create: if signedIn()
+        && request.resource.data.clienteId == request.auth.uid
+        && request.resource.data.nota is int && request.resource.data.nota >= 1 && request.resource.data.nota <= 5
+        && exists(/databases/$(database)/documents/ordens_servico/$(request.resource.data.osId))
+        && get(/databases/$(database)/documents/ordens_servico/$(request.resource.data.osId)).data.clienteId == request.auth.uid
+        && get(/databases/$(database)/documents/ordens_servico/$(request.resource.data.osId)).data.status == 'concluido';
+      allow update, delete: if isAdmin();
+    }
+
+    // ---------- chat antigo cliente <-> equipe ----------
+    match /chats/{clienteId} {
+      allow read, write: if signedIn() && (request.auth.uid == clienteId || isAdmin());
+      match /mensagens/{msgId} {
+        allow read, create: if signedIn() && (request.auth.uid == clienteId || isAdmin());
+      }
+    }
+
+    // ---------- contadores públicos da home ----------
+    function osDoc(id) { return /databases/$(database)/documents/ordens_servico/$(id); }
+    function entregaDoc(id) { return /databases/$(database)/documents/entregas/$(id); }
+    function avalDoc(id) { return /databases/$(database)/documents/avaliacoes/$(id); }
+
+    // o dev responsável conclui o pedido e registra a entrega (uma vez por pedido)
+    function entregaValida(osId) {
+      return isDev()
+        && get(osDoc(osId)).data.devId == request.auth.uid
+        && get(osDoc(osId)).data.status == 'em_andamento'
+        && getAfter(osDoc(osId)).data.status == 'concluido'
+        && !exists(entregaDoc(osId)) && existsAfter(entregaDoc(osId));
+    }
+    // o cliente cria a avaliação do próprio pedido (uma vez por pedido)
+    function avaliacaoValida(osId) {
+      return signedIn()
+        && !exists(avalDoc(osId)) && existsAfter(avalDoc(osId))
+        && getAfter(avalDoc(osId)).data.clienteId == request.auth.uid;
+    }
+
+    match /entregas/{osId} {
+      allow read: if isAdmin();
+      allow create: if isDev()
+        && request.resource.data.devId == request.auth.uid
+        && getAfter(osDoc(osId)).data.devId == request.auth.uid
+        && getAfter(osDoc(osId)).data.status == 'concluido'
+        && get(osDoc(osId)).data.status == 'em_andamento';
+      allow update, delete: if false;
+    }
+
+    match /estatisticas/home {
+      allow read: if true;   // a home é pública
+      allow create: if
+        // primeira entrega
+        (request.resource.data.keys().hasOnly(['sistemasEntregues', 'ultimaEntregaOs'])
+          && request.resource.data.sistemasEntregues == 1
+          && entregaValida(request.resource.data.ultimaEntregaOs))
+        ||
+        // primeira avaliação
+        (request.resource.data.keys().hasOnly(['avaliacoesSoma', 'avaliacoesQtd', 'ultimaAvaliacaoOs'])
+          && request.resource.data.avaliacoesQtd == 1
+          && request.resource.data.avaliacoesSoma == getAfter(avalDoc(request.resource.data.ultimaAvaliacaoOs)).data.nota
+          && avaliacaoValida(request.resource.data.ultimaAvaliacaoOs));
+      allow update: if
+        // +1 sistema entregue
+        (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['sistemasEntregues', 'ultimaEntregaOs'])
+          && request.resource.data.sistemasEntregues == resource.data.get('sistemasEntregues', 0) + 1
+          && entregaValida(request.resource.data.ultimaEntregaOs))
+        ||
+        // +1 avaliação (soma da nota e da quantidade)
+        (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['avaliacoesSoma', 'avaliacoesQtd', 'ultimaAvaliacaoOs'])
+          && request.resource.data.avaliacoesQtd == resource.data.get('avaliacoesQtd', 0) + 1
+          && request.resource.data.avaliacoesSoma == resource.data.get('avaliacoesSoma', 0) + getAfter(avalDoc(request.resource.data.ultimaAvaliacaoOs)).data.nota
+          && avaliacaoValida(request.resource.data.ultimaAvaliacaoOs));
+      allow delete: if false;
+    }
+
+    // ---------- depoimentos públicos (cópia segura da avaliação, só com comentário) ----------
+    match /depoimentos/{osId} {
+      allow read: if true;   // aparece na home pública
+      allow create: if avaliacaoValida(osId)
+        && request.resource.data.keys().hasOnly(['clienteNome', 'nota', 'comentario', 'sistema', 'devNome', 'timestamp'])
+        && request.resource.data.comentario is string && request.resource.data.comentario.size() > 0
+        && request.resource.data.nota == getAfter(avalDoc(osId)).data.nota
+        && request.resource.data.comentario == getAfter(avalDoc(osId)).data.comentario
+        && request.resource.data.clienteNome == getAfter(avalDoc(osId)).data.clienteNome
+        && request.resource.data.timestamp == request.time;
+      allow update, delete: if isAdmin();
+    }
+
+    // ---------- saques dos desenvolvedores ----------
+    match /saques/{saqueId} {
+      allow read: if signedIn() && (isAdmin() || resource.data.devId == request.auth.uid);
+      // o dev só pede saque para si mesmo, sempre como "pendente"; quem paga/recusa é o dono
+      allow create: if isDev()
+        && request.resource.data.keys().hasOnly(['devId', 'devNome', 'valor', 'status', 'dadosBancarios', 'criadoEm'])
+        && request.resource.data.devId == request.auth.uid
+        && request.resource.data.status == 'pendente'
+        && request.resource.data.valor is number
+        && request.resource.data.valor >= 50
+        && request.resource.data.criadoEm == request.time;
+      allow update: if isAdmin();
+      allow delete: if false;
+    }
+
+    // ---------- dados bancários (privados: só o próprio dev e o dono) ----------
+    match /dados_bancarios/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow create, update: if isDev() && request.auth.uid == uid;
+      allow delete: if false;
+    }
+
+    // ---------- preços dos planos ----------
+    match /configuracoes/{docId} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+  }
+}

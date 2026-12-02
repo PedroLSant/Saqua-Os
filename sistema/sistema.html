@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crie seu Sistema – SaquaOs</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a href="../inicio/inicio.html" class="btn-voltar">← Voltar</a>
+
+<!-- FUNDO -->
+<div class="fundo">
+  <svg viewBox="0 0 1440 800" preserveAspectRatio="none">
+    <path class="line" d="M0,200 C400,100 800,300 1440,200" />
+    <path class="line" d="M0,300 C400,200 800,400 1440,300" />
+    <path class="line" d="M0,400 C400,300 800,500 1440,400" />
+    <path class="line" d="M0,500 C400,400 800,600 1440,500" />
+  </svg>
+</div>
+
+<!-- CONTEÚDO -->
+<section class="hero">
+  <div class="form-container">
+    <h1>Crie seu Sistema</h1>
+    <p class="subtitulo">Conte o que você precisa. O valor é calculado com base no seu pedido e aparece na hora de finalizar.</p>
+
+    <form id="formPedido">
+      <label>Tipo de sistema</label>
+      <select id="tipoSistema" required></select>
+
+      <label>Nome do Sistema</label>
+      <input type="text" id="nomeSistema" placeholder="Ex: Sistema para minha loja" required>
+
+      <label>Descrição / Observações</label>
+      <textarea id="descricao" placeholder="Descreva detalhes do que precisa..."></textarea>
+
+      <label>Funcionalidades</label>
+      <p class="dica-campo">Marque tudo o que o seu sistema precisa ter.</p>
+      <div class="checkbox-group func-grid" id="listaFuncs"></div>
+
+      <label>Quer algo diferente?</label>
+      <p class="dica-campo">Peça funções sob medida, uma por vez (ex.: “emitir nota fiscal”, “leitor de código de barras”). Cada pedido entra no cálculo do valor.</p>
+      <div class="pers-linha">
+        <input type="text" id="persInput" maxlength="80" placeholder="Descreva o que você quer de diferente">
+        <button type="button" class="botao2" id="persAdd">Adicionar</button>
+      </div>
+      <div class="pers-lista" id="persLista"></div>
+
+      <div class="form-btns">
+        <button type="submit" class="botao1">Continuar para o pagamento →</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
