@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cadastro – SaquaOs</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../olho.css">
 </head>
 <body>
 
@@ -21,9 +22,49 @@
 
 <div class="auth-page">
   <div class="auth-card">
-    <div class="auth-logo">⚙</div>
-    <h1>Criar Conta</h1>
+    <div class="auth-logo"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+
+    <!-- ETAPA 1: ESCOLHA DO TIPO DE CONTA -->
+    <div id="etapaTipo">
+      <h1>Criar Conta</h1>
+      <p class="auth-sub">Como você quer usar o SaquaOs?</p>
+
+      <div class="tipo-lista">
+        <button type="button" class="tipo-card" data-tipo="cliente">
+          <span class="tipo-icone">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>
+          </span>
+          <span class="tipo-texto">
+            <strong>Sou cliente</strong>
+            <small>Quero pedir um sistema ou site sob medida e acompanhar tudo com um desenvolvedor.</small>
+          </span>
+          <span class="tipo-seta">›</span>
+        </button>
+
+        <button type="button" class="tipo-card" data-tipo="dev">
+          <span class="tipo-icone">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/><path d="M14 4l-4 16"/></svg>
+          </span>
+          <span class="tipo-texto">
+            <strong>Sou desenvolvedor</strong>
+            <small>Quero receber pedidos de clientes, aceitar projetos e conversar direto com eles.</small>
+          </span>
+          <span class="tipo-seta">›</span>
+        </button>
+      </div>
+
+      <p class="auth-link">Já tem conta? <a href="../login/login.html">Fazer login</a></p>
+    </div>
+
+    <!-- ETAPA 2: FORMULÁRIO -->
+    <div id="etapaForm" class="oculto">
+    <h1 id="tituloForm">Criar Conta</h1>
     <p class="auth-sub">Preencha os dados para começar</p>
+
+    <div class="tipo-selecionado">
+      <span id="tipoSelecionadoTxt">Conta de cliente</span>
+      <button type="button" id="btnTrocarTipo">Trocar</button>
+    </div>
 
     <div class="auth-form">
       <div class="campo">
@@ -56,6 +97,43 @@
         </div>
       </div>
 
+      <!-- Campos exclusivos do desenvolvedor -->
+      <div id="camposDev" class="oculto">
+        <div class="campo">
+          <label>Especialidades <span class="obrigatorio">(escolha pelo menos uma)</span></label>
+          <div class="chips" id="chipsEspecialidades">
+            <label class="chip"><input type="checkbox" value="Sites e Landing Pages"><span>Sites e Landing Pages</span></label>
+            <label class="chip"><input type="checkbox" value="Sistemas Web"><span>Sistemas Web</span></label>
+            <label class="chip"><input type="checkbox" value="Aplicativos Mobile"><span>Aplicativos Mobile</span></label>
+            <label class="chip"><input type="checkbox" value="E-commerce"><span>E-commerce</span></label>
+            <label class="chip"><input type="checkbox" value="Automação e Integrações"><span>Automação e Integrações</span></label>
+            <label class="chip"><input type="checkbox" value="UI/UX Design"><span>UI/UX Design</span></label>
+            <label class="chip"><input type="checkbox" value="Back-end e APIs"><span>Back-end e APIs</span></label>
+            <label class="chip"><input type="checkbox" value="Banco de Dados"><span>Banco de Dados</span></label>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label>Tempo de experiência</label>
+          <select id="devExperiencia">
+            <option value="Menos de 1 ano">Menos de 1 ano</option>
+            <option value="1 a 3 anos" selected>1 a 3 anos</option>
+            <option value="3 a 5 anos">3 a 5 anos</option>
+            <option value="Mais de 5 anos">Mais de 5 anos</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label>Portfólio / GitHub / LinkedIn</label>
+          <input type="url" id="devPortfolio" placeholder="https://github.com/seu-usuario" autocapitalize="none">
+        </div>
+
+        <div class="campo">
+          <label>Sobre você <span class="contador" id="contadorBio">0/280</span></label>
+          <textarea id="devBio" maxlength="280" rows="3" placeholder="Conte em poucas linhas sua experiência e o tipo de projeto que você mais gosta de fazer."></textarea>
+        </div>
+      </div>
+
       <div class="campo">
         <label>Senha</label>
         <input type="password" id="senha" placeholder="Mínimo 6 caracteres">
@@ -77,9 +155,22 @@
     </button>
 
     <p class="auth-link">Já tem conta? <a href="../login/login.html">Fazer login</a></p>
+    </div><!-- /etapaForm -->
   </div>
 </div>
 
+<!-- Tela de carregamento / cadastro concluído -->
+<div class="cad-overlay oculto" id="cadOverlay" role="status" aria-live="polite">
+  <div class="cad-box">
+    <div class="cad-quadrado" id="cadQuadrado">
+      <svg class="cad-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+    </div>
+    <p class="cad-texto" id="cadTexto">Criando seu cadastro...</p>
+  </div>
+</div>
+
+<script type="module" src="script.js"></script>
 <script type="module" src="../script.js"></script>
+  <script src="../olho.js" defer></script>
 </body>
 </html>

@@ -5,15 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Meu Painel – SaquaOs</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../olho.css">
+  <link rel="stylesheet" href="../anexos.css">
 </head>
 <body>
 
   <!-- HEADER -->
   <header class="header">
-    <a href="/inicio/inicio.html" class="logo-link">
-      <span class="logo-icon">⚙</span>
-      <span class="logo-nome">SaquaOs</span>
-    </a>
+    <div class="header-esq">
+      <a href="/inicio/inicio.html" class="btn-site" title="Ver a página inicial do site">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+        <span>Ver site</span>
+      </a>
+      <a href="/inicio/inicio.html" class="logo-link">
+        <span class="logo-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+        <span class="logo-nome">SaquaOs</span>
+      </a>
+    </div>
     <div class="header-dir">
       <span id="clienteNome">Carregando...</span>
       <button id="btnSair" class="btn-sair">Sair</button>
@@ -22,10 +30,11 @@
 
   <!-- NAVEGAÇÃO -->
   <nav class="tabs-nav">
-    <button class="tab-btn ativo" data-tab="pedido">📦 Pedido</button>
-    <button class="tab-btn" data-tab="historico">📋 Histórico</button>
-    <button class="tab-btn" data-tab="chat">💬 Chat</button>
-    <button class="tab-btn" data-tab="perfil">👤 Perfil</button>
+    <button class="tab-btn ativo" data-tab="pedido"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg> Pedido</button>
+    <button class="tab-btn" data-tab="historico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg> Histórico</button>
+    <button class="tab-btn" data-tab="dev"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> Meu desenvolvedor <span class="badge oculto" id="badgeDev">0</span></button>
+    <button class="tab-btn" data-tab="chat"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Chat</button>
+    <button class="tab-btn" data-tab="perfil"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Perfil</button>
   </nav>
 
   <!-- CONTEÚDO -->
@@ -34,7 +43,7 @@
     <!-- ===== TAB: PEDIDO ATUAL ===== -->
     <section class="tab-content" id="tab-pedido">
       <div class="card">
-        <h2 class="card-titulo">📦 Meu Pedido</h2>
+        <h2 class="card-titulo">Meu Pedido</h2>
 
         <div id="semPedido" class="sem-pedido">
           <p>Você ainda não tem nenhum pedido em andamento.</p>
@@ -43,10 +52,12 @@
 
         <div id="pedidoInfo" class="oculto">
           <div class="prazo-box">
-            <div class="prazo-label">⏱ Prazo estimado</div>
+            <div class="prazo-label">Prazo estimado</div>
             <div class="prazo-data" id="prazoData">—</div>
             <div class="prazo-dias" id="prazoDias"></div>
           </div>
+
+          <div class="dev-resumo" id="devResumo"></div>
 
           <div class="steps">
             <div class="step" id="step-pendente"><div class="step-circulo">1</div><div class="step-label">Recebido</div></div>
@@ -70,9 +81,44 @@
     <!-- ===== TAB: HISTÓRICO ===== -->
     <section class="tab-content oculto" id="tab-historico">
       <div class="card">
-        <h2 class="card-titulo">📋 Histórico de Pedidos</h2>
+        <h2 class="card-titulo">Histórico de Pedidos</h2>
         <div id="listaHistorico">
           <p class="vazio-msg">Carregando...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TAB: MEU DESENVOLVEDOR ===== -->
+    <section class="tab-content oculto" id="tab-dev">
+      <div class="card">
+        <div class="dev-topo">
+          <h2 class="card-titulo" style="margin:0">Meu desenvolvedor</h2>
+          <select id="selProjetoDev" class="sel-projeto oculto" aria-label="Escolha o projeto"></select>
+        </div>
+
+        <!-- Aguardando alguém aceitar -->
+        <div id="devAguardando" class="sem-pedido oculto">
+          <div class="aguardando-icone"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <p><strong>Estamos buscando um desenvolvedor para o seu projeto.</strong><br>Assim que alguém aceitar, o nome dele aparece aqui e o chat privado é aberto automaticamente.</p>
+        </div>
+
+        <!-- Nenhum pedido -->
+        <div id="devSemPedido" class="sem-pedido">
+          <p>Você ainda não tem nenhum projeto com desenvolvedor.</p>
+          <a href="/sistema/sistema.html" class="btn-primario">Criar meu sistema</a>
+        </div>
+
+        <!-- Desenvolvedor encontrado -->
+        <div id="devConteudo" class="oculto">
+          <div class="dev-card" id="devCard"></div>
+
+          <div id="devAvaliarWrap" class="avaliar-wrap oculto"></div>
+
+          <div class="msgs-area" id="msgsAreaDev"></div>
+          <div class="chat-input-area">
+            <textarea id="inputMsgDev" rows="1" maxlength="2000" placeholder="Escreva para o seu desenvolvedor..."></textarea>
+            <button id="btnEnviarDev">Enviar</button>
+          </div>
         </div>
       </div>
     </section>
@@ -80,9 +126,9 @@
     <!-- ===== TAB: CHAT ===== -->
     <section class="tab-content oculto" id="tab-chat">
       <div class="card card-chat">
-        <h2 class="card-titulo">💬 Chat com a equipe</h2>
+        <h2 class="card-titulo">Chat com a equipe</h2>
         <div class="msgs-area" id="msgsArea">
-          <p class="msg-aviso">Nenhuma mensagem ainda. Diga olá! 👋</p>
+          <p class="msg-aviso">Nenhuma mensagem ainda. Diga olá!</p>
         </div>
         <div class="chat-input-area">
           <input type="text" id="inputMsg" placeholder="Digite sua mensagem..." />
@@ -94,7 +140,7 @@
     <!-- ===== TAB: PERFIL ===== -->
     <section class="tab-content oculto" id="tab-perfil">
       <div class="card">
-        <h2 class="card-titulo">👤 Meu Perfil</h2>
+        <h2 class="card-titulo">Meu Perfil</h2>
         <form id="formPerfil">
           <label>Nome</label>
           <input type="text" id="perfilNome" placeholder="Seu nome">
@@ -107,7 +153,7 @@
           <button type="submit" class="btn-primario" style="margin-top:8px;width:100%">Salvar alterações</button>
         </form>
         <div class="perfil-divider"></div>
-        <h3 class="perfil-subtitulo">🔒 Alterar Senha</h3>
+        <h3 class="perfil-subtitulo"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Alterar Senha</h3>
         <form id="formSenha">
           <label>Nova senha</label>
           <input type="password" id="novaSenha" placeholder="Mínimo 6 caracteres" minlength="6">
@@ -124,10 +170,10 @@
   <!-- MODAL AVALIAÇÃO -->
   <div class="modal-overlay oculto" id="modalAvaliacao">
     <div class="modal-avaliacao">
-      <div class="modal-emoji">🎉</div>
-      <h2>Seu sistema ficou pronto!</h2>
-      <p>Conte pra gente como foi sua experiência:</p>
-      <div class="estrelas-container" id="estrelasContainer">
+      <div class="modal-emoji"></div>
+      <h2 id="avalTitulo">Seu sistema ficou pronto!</h2>
+      <p id="avalSub">Conte pra gente como foi sua experiência:</p>
+      <div class="estrelas-container" id="estrelasContainer" role="radiogroup" aria-label="Nota de 1 a 5">
         <span class="estrela" data-nota="1">★</span>
         <span class="estrela" data-nota="2">★</span>
         <span class="estrela" data-nota="3">★</span>
@@ -135,12 +181,26 @@
         <span class="estrela" data-nota="5">★</span>
       </div>
       <span class="nota-texto" id="notaTexto">Selecione uma nota</span>
-      <textarea id="avaliacaoComentario" placeholder="Deixe um comentário (opcional)..."></textarea>
+
+      <div class="aval-aspectos" id="avalAspectos">
+        <span class="aval-aspectos-titulo">O que mais pesou na sua nota?</span>
+        <div class="chips-aval">
+          <label class="chip-aval"><input type="checkbox" value="Comunicação"><span>Comunicação</span></label>
+          <label class="chip-aval"><input type="checkbox" value="Qualidade do trabalho"><span>Qualidade do trabalho</span></label>
+          <label class="chip-aval"><input type="checkbox" value="Cumprimento do prazo"><span>Cumprimento do prazo</span></label>
+          <label class="chip-aval"><input type="checkbox" value="Profissionalismo"><span>Profissionalismo</span></label>
+          <label class="chip-aval"><input type="checkbox" value="Resolução de problemas"><span>Resolução de problemas</span></label>
+        </div>
+      </div>
+
+      <textarea id="avaliacaoComentario" maxlength="600" placeholder="Deixe um comentário (opcional)..."></textarea>
+      <span class="aval-erro oculto" id="avalErro"></span>
       <button class="btn-primario" id="btnEnviarAvaliacao" style="width:100%">Enviar Avaliação</button>
       <button class="btn-pular" id="btnPularAvaliacao">Pular por agora</button>
     </div>
   </div>
 
   <script type="module" src="script.js"></script>
+  <script src="../olho.js" defer></script>
 </body>
 </html>

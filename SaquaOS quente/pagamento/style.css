@@ -343,3 +343,64 @@ select {
     height: 150px;
   }
 }
+
+/* ===== NOVA ETAPA: PREMIUM, FORMA DE PAGAMENTO, DETALHAMENTO ===== */
+.pagamento-container { max-width: 1000px; align-items: flex-start; }
+.pagamento-lado { flex: 1.25; }
+.pagamento-lado h2 { margin-bottom: 14px; }
+.sec-titulo { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: rgba(255,255,255,0.45); font-weight: 700; margin: 24px 0 10px; }
+
+/* detalhamento do valor */
+
+/* premium */
+.premium-card { position: relative; display: flex; gap: 14px; align-items: flex-start; padding: 18px; border-radius: 16px; cursor: pointer; background: linear-gradient(160deg, rgba(167,139,250,.10), rgba(108,140,255,.05)); border: 1px solid rgba(167,139,250,.28); transition: border-color .2s, box-shadow .2s, background .2s; }
+.premium-card:hover { border-color: rgba(167,139,250,.6); }
+.premium-card.ativo { border-color: #a78bfa; box-shadow: 0 0 0 1px rgba(167,139,250,.5), 0 14px 40px rgba(124,92,255,.18); background: linear-gradient(160deg, rgba(167,139,250,.2), rgba(108,140,255,.08)); }
+.premium-card input { position: absolute; opacity: 0; pointer-events: none; }
+.premium-corpo { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.premium-topo { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.premium-selo { font-size: 15px; font-weight: 800; color: #e9e2ff; }
+.premium-preco { font-size: 15px; font-weight: 800; color: #c4b5fd; }
+.premium-sub { font-size: 13px; color: rgba(255,255,255,.55); }
+.premium-lista { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.premium-lista li { position: relative; padding-left: 22px; font-size: 13px; color: rgba(255,255,255,.8); line-height: 1.4; }
+.premium-lista li::before { content: "✓"; position: absolute; left: 0; color: #a78bfa; font-weight: 800; }
+.premium-check { flex-shrink: 0; width: 24px; height: 24px; border-radius: 7px; border: 2px solid rgba(255,255,255,.25); display: flex; align-items: center; justify-content: center; transition: all .15s; margin-top: 2px; }
+.premium-card.ativo .premium-check { background: #a78bfa; border-color: #a78bfa; }
+.premium-card.ativo .premium-check::after { content: "✓"; color: #fff; font-size: 14px; font-weight: 800; }
+.premium-card:has(input:focus-visible) { outline: 2px solid #a78bfa; outline-offset: 2px; }
+
+/* forma de pagamento */
+
+.forma-detalhe { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+.forma-detalhe label { font-size: 12px; color: rgba(255,255,255,0.4); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.forma-detalhe select { width: 100%; }
+.forma-detalhe select option { color: #111; }
+
+.ta-linha2 { font-size: 12.5px; color: rgba(255,255,255,0.5); margin-top: 3px; }
+
+.metodo-aviso { font-size: 12.5px; color: #f6c26b; margin: -8px 0 14px; }
+.tab-btn:disabled { opacity: .35; cursor: not-allowed; }
+.pix-valor { font-size: 14px; color: rgba(255,255,255,0.6); margin: 0 0 10px; } .pix-valor strong { color: #8aa2ff; font-size: 18px; }
+
+/* ===== FORMA DE PAGAMENTO (lista vertical, sem sobreposição) ===== */
+.forma-lista { display: flex; flex-direction: column; gap: 10px; }
+.forma-opcao { position: relative; display: flex; align-items: center; gap: 14px; padding: 15px 16px; border-radius: 14px; cursor: pointer; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); transition: border-color .15s, background .15s, box-shadow .15s; }
+.forma-opcao input { position: absolute; opacity: 0; pointer-events: none; width: 0; height: 0; padding: 0; border: 0; }
+.forma-opcao:hover { border-color: rgba(108,140,255,0.45); }
+.forma-radio { flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.3); display: flex; align-items: center; justify-content: center; transition: border-color .15s; }
+.forma-radio::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #6c8cff; transform: scale(0); transition: transform .15s; }
+.forma-texto { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.forma-texto b { font-size: 15px; color: #fff; font-weight: 700; }
+.forma-texto small { font-size: 12.5px; line-height: 1.4; color: rgba(255,255,255,0.5); font-weight: 400; }
+.forma-opcao:has(input:checked) { background: rgba(108,140,255,0.12); border-color: #6c8cff; box-shadow: 0 0 0 1px rgba(108,140,255,0.35); }
+.forma-opcao:has(input:checked) .forma-radio { border-color: #6c8cff; }
+.forma-opcao:has(input:checked) .forma-radio::after { transform: scale(1); }
+.forma-opcao:has(input:focus-visible) { outline: 2px solid #6c8cff; outline-offset: 2px; }
+
+.forma-detalhe { margin-top: 12px; padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 8px; }
+.forma-detalhe label { font-size: 12px; color: rgba(255,255,255,0.45); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+.forma-detalhe select { width: 100%; box-sizing: border-box; appearance: none; -webkit-appearance: none; padding-right: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23ffffff' stroke-opacity='.6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; }
+.forma-detalhe select option { color: #111; }
+
+.metodo-tabs { margin-top: 4px; }

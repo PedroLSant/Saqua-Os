@@ -2,6 +2,7 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
 import { getAuth } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 import { getFirestore } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js"; // <-- ADICIONE ESTA LINHA
+import { getStorage } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBiVxXSNPn-aq7pfaxKHNCPAXPFRrURgmk",
@@ -20,3 +21,6 @@ export const auth = getAuth(app);
 
 // Exporta o Firestore (db) para salvar os dados (Nome, Tel, etc.)
 export const db = getFirestore(app); // <-- ADICIONE ESTA LINHA
+
+// Exporta o Storage (fotos e arquivos enviados no chat)
+export const storage = getStorage(app);

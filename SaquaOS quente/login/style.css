@@ -67,3 +67,17 @@ body { font-family: 'Segoe UI', sans-serif; background: radial-gradient(circle a
   .auth-card { padding: 28px 20px; }
   .campo-linha { flex-direction: column; }
 }
+
+/* ===== CARD DE ERRO DO LOGIN ===== */
+.oculto { display: none !important; }
+.erro-card { display: flex; align-items: center; gap: 12px; margin: -8px 0 18px; padding: 13px 14px; text-align: left; border-radius: 14px; background: rgba(252,92,92,0.10); border: 1px solid rgba(252,92,92,0.40); box-shadow: 0 8px 24px rgba(252,92,92,0.10); animation: erroEntra .28s ease-out, erroTreme .4s .28s ease-in-out; }
+.erro-icone { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: #fc5c5c; color: #fff; font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center; }
+.erro-texto { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.erro-texto b { font-size: 14px; color: #ffb4b4; font-weight: 700; }
+.erro-texto small { font-size: 12.5px; line-height: 1.35; color: rgba(255,255,255,0.55); }
+.erro-fechar { flex-shrink: 0; width: 24px; height: 24px; border: none; border-radius: 50%; background: rgba(255,255,255,0.08); color: #fff; font-size: 16px; line-height: 1; cursor: pointer; padding: 0; }
+.erro-fechar:hover { background: rgba(255,255,255,0.18); }
+.auth-form input.invalido { border-color: rgba(252,92,92,0.7); }
+@keyframes erroEntra { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@keyframes erroTreme { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) { .erro-card { animation: none; } }

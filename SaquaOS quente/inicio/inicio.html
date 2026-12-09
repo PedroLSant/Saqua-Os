@@ -7,7 +7,7 @@
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#4950bc">
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="favicon_new.ico">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
 </head>
 <body>
     <!-- FUNDO ANIMADO -->
@@ -43,7 +43,6 @@
             </svg>
         </a>
         <nav id="auth-nav">
-            <span>Carregando...</span>
             <a href="../login/login.html">Fazer Login</a>
         </nav>
     </header>
@@ -80,27 +79,14 @@
     <section class="contadores">
         <div class="contador">
             <div class="contador-valor-row">
-                <span class="contador-num" data-target="47">0</span>
+                <span class="contador-num" id="statEntregues">0</span>
             </div>
             <span class="contador-label">Sistemas Entregues</span>
         </div>
         <div class="contador">
             <div class="contador-valor-row">
-                <span class="contador-num" data-target="32">0</span>
-            </div>
-            <span class="contador-label">Clientes Ativos</span>
-        </div>
-        <div class="contador">
-            <div class="contador-valor-row">
-                <span class="contador-num" data-target="98">0</span>
-                <span class="contador-suffix">%</span>
-            </div>
-            <span class="contador-label">Satisfação</span>
-        </div>
-        <div class="contador">
-            <div class="contador-valor-row">
-                <span class="contador-num" data-target="5">0</span>
-                <span class="contador-suffix">.0 ⭐</span>
+                <span class="contador-num" id="statMedia">-</span>
+                <span class="contador-suffix" id="statMediaStar" hidden>&#9733;</span>
             </div>
             <span class="contador-label">Avaliação Média</span>
         </div>
@@ -113,30 +99,30 @@
         <div class="passos-grid">
             <div class="passo">
                 <div class="passo-num">1</div>
-                <div class="passo-icone">📋</div>
+                <div class="passo-icone"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg></div>
                 <h3>Escolha o modelo</h3>
                 <p>Selecione o tipo de sistema ideal para o seu negócio entre nossos modelos prontos.</p>
             </div>
             <div class="passo-seta">→</div>
             <div class="passo">
                 <div class="passo-num">2</div>
-                <div class="passo-icone">💰</div>
+                <div class="passo-icone"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
                 <h3>Faça o pagamento</h3>
-                <p>Pague via Pix ou cartão de crédito com parcelamento em até 12x.</p>
+                <p>Escolha o plano Normal ou Premium e pague via Pix ou cartão em até 12x.</p>
             </div>
             <div class="passo-seta">→</div>
             <div class="passo">
                 <div class="passo-num">3</div>
-                <div class="passo-icone">⚙️</div>
+                <div class="passo-icone"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
                 <h3>Acompanhe o progresso</h3>
-                <p>Veja cada etapa da construção do seu sistema pelo painel do cliente em tempo real.</p>
+                <p>No plano Premium você vê cada etapa e conversa com a equipe pelo painel do cliente.</p>
             </div>
             <div class="passo-seta">→</div>
             <div class="passo">
                 <div class="passo-num">4</div>
-                <div class="passo-icone">🚀</div>
+                <div class="passo-icone"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
                 <h3>Receba pronto</h3>
-                <p>Seu sistema é entregue funcionando, com suporte e ajustes inclusos.</p>
+                <p>Seu sistema é entregue funcionando. No Premium, com suporte e ajustes inclusos.</p>
             </div>
         </div>
     </section>
@@ -148,7 +134,7 @@
         <div class="portfolio-grid">
             <div class="portfolio-card">
                 <div class="portfolio-img" style="background:linear-gradient(135deg,#1a1a2e,#16213e)">
-                    <span class="portfolio-emoji">💰</span>
+                    <span class="portfolio-emoji"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
                 </div>
                 <div class="portfolio-info">
                     <h4>FinançasPro</h4>
@@ -158,7 +144,7 @@
             </div>
             <div class="portfolio-card">
                 <div class="portfolio-img" style="background:linear-gradient(135deg,#1a2e1a,#162e21)">
-                    <span class="portfolio-emoji">🏭</span>
+                    <span class="portfolio-emoji"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20"/><path d="M5 20V8l5 4V8l5 4V4h4a1 1 0 0 1 1 1v15"/></svg></span>
                 </div>
                 <div class="portfolio-info">
                     <h4>ProduçãoMax</h4>
@@ -168,7 +154,7 @@
             </div>
             <div class="portfolio-card">
                 <div class="portfolio-img" style="background:linear-gradient(135deg,#2e1a2e,#2e1640)">
-                    <span class="portfolio-emoji">📅</span>
+                    <span class="portfolio-emoji"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
                 </div>
                 <div class="portfolio-info">
                     <h4>AgendaPro</h4>
@@ -178,7 +164,7 @@
             </div>
             <div class="portfolio-card">
                 <div class="portfolio-img" style="background:linear-gradient(135deg,#2e2a1a,#2e2216)">
-                    <span class="portfolio-emoji">🛒</span>
+                    <span class="portfolio-emoji"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></span>
                 </div>
                 <div class="portfolio-info">
                     <h4>VendasFácil</h4>
@@ -194,67 +180,88 @@
         <h2 class="secao-titulo">O que nossos clientes dizem</h2>
         <p class="secao-sub">Depoimentos reais de quem já usou nossos serviços</p>
         <div class="depoimentos-grid" id="depoimentosGrid">
-            <!-- Carrega do Firestore automaticamente -->
-            <div class="depo-card visivel">
-                <div class="depo-estrelas">⭐⭐⭐⭐⭐</div>
-                <p class="depo-texto">"Meu sistema ficou exatamente como eu queria. A equipe entendeu minha necessidade desde o primeiro contato. Super recomendo!"</p>
-                <div class="depo-autor">
-                    <div class="depo-avatar" style="background:rgba(108,140,255,.15)">M</div>
-                    <div><strong>Marcos Oliveira</strong><span>Cliente</span></div>
-                </div>
-            </div>
-            <div class="depo-card visivel">
-                <div class="depo-estrelas">⭐⭐⭐⭐⭐</div>
-                <p class="depo-texto">"O sistema de produção que fizeram pra minha confecção economiza horas do meu dia. Consigo ver tudo em tempo real."</p>
-                <div class="depo-autor">
-                    <div class="depo-avatar" style="background:rgba(16,185,129,.15)">A</div>
-                    <div><strong>Ana Paula Santos</strong><span>Cliente</span></div>
-                </div>
-            </div>
-            <div class="depo-card visivel">
-                <div class="depo-estrelas">⭐⭐⭐⭐⭐</div>
-                <p class="depo-texto">"Entregaram antes do prazo e com qualidade absurda. O suporte pelo chat é muito rápido. Já encomendei o segundo sistema."</p>
-                <div class="depo-autor">
-                    <div class="depo-avatar" style="background:rgba(245,158,11,.15)">R</div>
-                    <div><strong>Rafael Costa</strong><span>Cliente</span></div>
-                </div>
-            </div>
+            <p class="depo-vazio" style="grid-column:1/-1;text-align:center;color:rgba(255,255,255,.4);font-size:15px;padding:30px 0">Carregando avaliações...</p>
         </div>
     </section>
 
-    <!-- Script para carregar avaliações reais do Firestore -->
+    <!-- Avaliações reais dos clientes (coleção depoimentos), em tempo real -->
     <script type="module">
     import { db } from "../firebase.js";
-    import { collection, getDocs, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+    import { collection, query, orderBy, limit, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-    async function carregarAvaliacoes() {
-      try {
-        const q = query(collection(db, "avaliacoes"), orderBy("timestamp", "desc"), limit(6));
-        const snap = await getDocs(q);
-        if (snap.empty) return; // mantém os hardcoded
+    const esc = (t) => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const cores = ["rgba(108,140,255,.15)","rgba(16,185,129,.15)","rgba(245,158,11,.15)","rgba(139,92,246,.15)","rgba(236,72,153,.15)","rgba(59,130,246,.15)"];
+    const grid = document.getElementById("depoimentosGrid");
+    const vazio = '<p class="depo-vazio" style="grid-column:1/-1;text-align:center;color:rgba(255,255,255,.4);font-size:15px;padding:30px 0">As avaliações dos clientes aparecem aqui assim que os primeiros sistemas forem entregues e avaliados.</p>';
 
-        const cores = ["rgba(108,140,255,.15)","rgba(16,185,129,.15)","rgba(245,158,11,.15)","rgba(139,92,246,.15)","rgba(236,72,153,.15)","rgba(59,130,246,.15)"];
-        const grid = document.getElementById("depoimentosGrid");
-
-        grid.innerHTML = snap.docs.map((d, i) => {
-          const a = d.data();
-          const estrelas = "⭐".repeat(a.nota || 5);
-          const inicial = (a.clienteNome || "C").charAt(0).toUpperCase();
-          const comentario = a.comentario || "Ótima experiência!";
-          return `
-            <div class="depo-card visivel">
-              <div class="depo-estrelas">${estrelas}</div>
-              <p class="depo-texto">"${comentario}"</p>
-              <div class="depo-autor">
-                <div class="depo-avatar" style="background:${cores[i % cores.length]}">${inicial}</div>
-                <div><strong>${a.clienteNome || "Cliente"}</strong><span>Cliente</span></div>
-              </div>
+    const q = query(collection(db, "depoimentos"), orderBy("timestamp", "desc"), limit(6));
+    onSnapshot(q, (snap) => {
+      if (snap.empty) { grid.innerHTML = vazio; return; }
+      grid.innerHTML = snap.docs.map((d, i) => {
+        const a = d.data();
+        const nota = Math.min(5, Math.max(1, parseInt(a.nota) || 5));
+        const nome = a.clienteNome || "Cliente";
+        const sub = a.sistema ? "Cliente · " + esc(a.sistema) : "Cliente";
+        return `
+          <div class="depo-card visivel">
+            <div class="depo-estrelas">${"★".repeat(nota)}${"☆".repeat(5 - nota)}</div>
+            <p class="depo-texto">"${esc(a.comentario)}"</p>
+            <div class="depo-autor">
+              <div class="depo-avatar" style="background:${cores[i % cores.length]}">${esc(nome.charAt(0).toUpperCase())}</div>
+              <div><strong>${esc(nome)}</strong><span>${sub}</span></div>
             </div>
-          `;
-        }).join("");
-      } catch(e) { console.log("Sem avaliacoes do Firestore, usando hardcoded"); }
+          </div>`;
+      }).join("");
+    }, (err) => {
+      console.warn("Avaliações indisponíveis:", err.code);
+      grid.innerHTML = vazio;
+    });
+    </script>
+
+    <!-- Contadores da home em tempo real (documento estatisticas/home) -->
+    <script type="module">
+    import { db } from "../firebase.js";
+    import { doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    const elEntregues = document.getElementById("statEntregues");
+    const elMedia = document.getElementById("statMedia");
+    const elEstrela = document.getElementById("statMediaStar");
+
+    // anima de um valor atual até o novo valor
+    function animar(el, de, para, casas, dur = 900) {
+      const ini = performance.now();
+      const tick = (agora) => {
+        const p = Math.min((agora - ini) / dur, 1);
+        const v = de + (para - de) * (1 - Math.pow(1 - p, 3));
+        el.textContent = v.toFixed(casas).replace(".", ",");
+        if (p < 1) requestAnimationFrame(tick);
+        else el.textContent = para.toFixed(casas).replace(".", ",");
+      };
+      requestAnimationFrame(tick);
     }
-    carregarAvaliacoes();
+
+    let entreguesAtual = 0, mediaAtual = 0;
+
+    onSnapshot(doc(db, "estatisticas", "home"), (snap) => {
+      const d = snap.exists() ? snap.data() : {};
+
+      const entregues = Number(d.sistemasEntregues) || 0;
+      animar(elEntregues, entreguesAtual, entregues, 0);
+      entreguesAtual = entregues;
+
+      const qtd = Number(d.avaliacoesQtd) || 0;
+      const soma = Number(d.avaliacoesSoma) || 0;
+      if (qtd > 0) {
+        const media = soma / qtd;
+        animar(elMedia, mediaAtual, media, 1);
+        mediaAtual = media;
+        elEstrela.hidden = false;
+      } else {
+        elMedia.textContent = "-";
+        elEstrela.hidden = true;
+        mediaAtual = 0;
+      }
+    }, (err) => console.warn("Estatísticas indisponíveis:", err.code));
     </script>
 
     <!-- ===== FAQ ===== -->
@@ -272,7 +279,7 @@
             </div>
             <div class="faq-item">
                 <button class="faq-pergunta">Posso pedir alterações depois de pronto? <span class="faq-seta">+</span></button>
-                <div class="faq-resposta"><p>Sim! Após a entrega, você tem direito a ajustes dentro do escopo contratado. Basta enviar uma mensagem pelo chat do painel que nossa equipe responde rapidamente.</p></div>
+                <div class="faq-resposta"><p>No plano Premium, sim: você tem ajustes dentro do escopo contratado e fala com a equipe pelo chat do painel. No plano Normal entregamos o sistema pronto, sem acompanhamento depois.</p></div>
             </div>
             <div class="faq-item">
                 <button class="faq-pergunta">O sistema funciona no celular? <span class="faq-seta">+</span></button>
@@ -280,7 +287,7 @@
             </div>
             <div class="faq-item">
                 <button class="faq-pergunta">Vocês oferecem suporte após a entrega? <span class="faq-seta">+</span></button>
-                <div class="faq-resposta"><p>Sim, oferecemos suporte completo pelo chat da plataforma. Nossa equipe está disponível para tirar dúvidas e resolver problemas técnicos.</p></div>
+                <div class="faq-resposta"><p>O suporte pelo chat e o acompanhamento depois da entrega fazem parte do plano Premium.</p></div>
             </div>
         </div>
     </section>
@@ -329,32 +336,6 @@
         .catch(err => console.log("Erro SW:", err));
     }
 
-    // Contadores animados
-    const contadores = document.querySelectorAll('.contador-num');
-    const animarContador = (el) => {
-      const target = +el.getAttribute('data-target');
-      const dur = 2000;
-      const start = performance.now();
-      const tick = (now) => {
-        const prog = Math.min((now - start) / dur, 1);
-        const ease = 1 - Math.pow(1 - prog, 3);
-        el.textContent = Math.floor(ease * target);
-        if (prog < 1) requestAnimationFrame(tick);
-        else el.textContent = target;
-      };
-      requestAnimationFrame(tick);
-    };
-
-    const obs = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          animarContador(e.target);
-          obs.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.5 });
-    contadores.forEach(c => obs.observe(c));
-
     // Fade-in ao scroll — agora com diferentes direções
     const animEls = document.querySelectorAll('.passo, .portfolio-card, .depo-card, .faq-item, .contador, .secao-titulo, .secao-sub, .cta-final h2, .cta-final p, .cta-final .botaos');
 
@@ -401,7 +382,6 @@
 
     // Observar tudo
     document.querySelectorAll('.anim-up, .anim-slide-right, .anim-zoom').forEach(el => fadeObs.observe(el));
-    fadeEls.forEach(el => fadeObs.observe(el));
     </script>
 </body>
 </html>

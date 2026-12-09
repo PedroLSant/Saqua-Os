@@ -347,3 +347,34 @@ textarea {
     gap: 6px;
   }
 }
+
+/* ===== PLANOS ===== */
+.planos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; max-width: 760px; margin: 0 auto; }
+.plano-card { position: relative; display: flex; flex-direction: column; padding: 30px 26px; border-radius: 18px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); text-align: left; }
+.plano-card h3 { font-size: 20px; color: #fff; margin-bottom: 8px; }
+.plano-preco { font-size: 34px; font-weight: 800; color: #fff; }
+.plano-sub { font-size: 13px; color: #94a3b8; margin: 4px 0 18px; }
+.plano-card ul { list-style: none; padding: 0; margin: 0 0 24px; flex: 1; display: flex; flex-direction: column; gap: 10px; }
+.plano-card li { font-size: 14px; color: #cbd5e1; padding-left: 22px; position: relative; line-height: 1.4; }
+.plano-card li::before { content: "✓"; position: absolute; left: 0; color: #6c8cff; font-weight: 700; }
+.plano-destaque { border-color: #6c8cff; background: linear-gradient(160deg, rgba(108,140,255,.16), rgba(75,94,255,.05)); box-shadow: 0 0 0 1px rgba(108,140,255,.4), 0 18px 50px rgba(75,94,255,.18); }
+.plano-selo { position: absolute; top: -12px; right: 20px; background: #6c8cff; color: #050505; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 20px; }
+#tipoSistema { width: 100%; padding: 12px 14px; border-radius: 10px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); color: #fff; font-family: inherit; font-size: 14px; margin-bottom: 14px; }
+#tipoSistema option { color: #111; }
+
+/* ===== NOVO FORMULÁRIO (sem preços) ===== */
+.dica-campo { margin: -6px 0 0; font-size: 12.5px; color: rgba(255,255,255,0.4); line-height: 1.45; }
+.func-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
+.func-grid label { padding: 10px 12px; background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.07); border-radius: 10px; transition: border-color .15s, background .15s; }
+.func-grid label:hover { border-color: rgba(108,140,255,0.35); }
+.func-grid label:has(input:checked) { border-color: #6c8cff; background: rgba(108,140,255,0.12); color: #fff; }
+
+.form-container form .porte-card { display: block; margin: 0; text-transform: none; letter-spacing: 0; cursor: pointer; position: relative; }
+
+.pers-linha { display: flex; gap: 8px; }
+.pers-linha input { flex: 1; min-width: 0; }
+.pers-lista { display: flex; flex-wrap: wrap; gap: 8px; }
+.pers-chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 8px 7px 12px; background: rgba(108,140,255,0.14); border: 1px solid rgba(108,140,255,0.35); border-radius: 999px; font-size: 13px; color: #dbe3ff; }
+.pers-chip button { background: rgba(255,255,255,0.1); border: none; color: #fff; width: 20px; height: 20px; border-radius: 50%; cursor: pointer; font-size: 14px; line-height: 1; padding: 0; }
+.pers-chip button:hover { background: rgba(252,129,129,0.4); }
+@media (max-width: 540px) { .pers-linha { flex-direction: column; } }

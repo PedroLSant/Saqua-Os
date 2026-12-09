@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SaquaOs - Painel do Proprietario</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- PAINEL -->
+  <div id="telaPainel" class="oculto">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-esq">
+        <span class="logo-nome">SaquaOs <small>OWNER</small></span>
+      </div>
+      <div class="header-dir">
+        <span id="horaAtual"></span>
+        <button class="btn-sair" id="btnSair">Sair</button>
+      </div>
+    </header>
+
+    <!-- SIDEBAR + CONTENT -->
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav>
+          <button class="nav-btn ativo" data-sec="dashboard">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            <span>Dashboard</span>
+          </button>
+          <button class="nav-btn" data-sec="sistemas">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span>Sistemas</span>
+          </button>
+          <button class="nav-btn" data-sec="financeiro">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+            <span>Financeiro</span>
+          </button>
+          <button class="nav-btn" data-sec="saques">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg>
+            <span>Saques</span><b class="nav-badge oculto" id="badgeSaques">0</b>
+          </button>
+          <button class="nav-btn" data-sec="devs">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+            <span>Desenvolvedores</span>
+          </button>
+          <button class="nav-btn" data-sec="clientes">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Clientes</span>
+          </button>
+          <button class="nav-btn" data-sec="avaliacoes">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span>Avaliacoes</span>
+          </button>
+          <button class="nav-btn" data-sec="config">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+            <span>Configuracoes</span>
+          </button>
+        </nav>
+      </aside>
+
+      <main class="content" id="content">
+        <!-- DASHBOARD -->
+        <section id="sec-dashboard">
+          <div class="sec-header">
+            <h1>Dashboard</h1>
+            <p class="sec-sub">Visao geral da plataforma</p>
+          </div>
+          <div class="kpi-grid" id="kpiGrid">
+            <div class="kpi kpi-azul">
+              <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+              <div class="kpi-info"><span class="kpi-label">Receita do Dono</span><span class="kpi-valor" id="kpiReceitaDono">R$ 0,00</span></div>
+            </div>
+            <div class="kpi kpi-verde">
+              <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+              <div class="kpi-info"><span class="kpi-label">Projetos Concluidos</span><span class="kpi-valor" id="kpiConcluidos">0</span></div>
+            </div>
+            <div class="kpi kpi-amarelo">
+              <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+              <div class="kpi-info"><span class="kpi-label">Em Andamento</span><span class="kpi-valor" id="kpiAndamento">0</span></div>
+            </div>
+            <div class="kpi kpi-roxo">
+              <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+              <div class="kpi-info"><span class="kpi-label">Total Usuarios</span><span class="kpi-valor" id="kpiUsuarios">0</span></div>
+            </div>
+            <div class="kpi kpi-laranja">
+              <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+              <div class="kpi-info"><span class="kpi-label">Media Avaliacoes</span><span class="kpi-valor" id="kpiMedia">0,0</span></div>
+            </div>
+            <div class="kpi kpi-ciano">
+              <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+              <div class="kpi-info"><span class="kpi-label">Faturamento Total</span><span class="kpi-valor" id="kpiFaturamento">R$ 0,00</span></div>
+            </div>
+          </div>
+          <div class="card" style="margin-top:20px;">
+            <div class="card-titulo">Ultimos Sistemas</div>
+            <div class="tabela-wrap">
+              <table class="tabela" id="tabelaUltimos">
+                <thead><tr><th>Sistema</th><th>Cliente</th><th>Dev</th><th>Valor</th><th>Status</th><th>Data</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SISTEMAS -->
+        <section id="sec-sistemas" class="oculto">
+          <div class="sec-header">
+            <h1>Todos os Sistemas</h1>
+            <p class="sec-sub">Gerencie todas as ordens de servico</p>
+          </div>
+          <div class="filtros">
+            <select id="filtroStatus" class="select-filtro">
+              <option value="">Todos os status</option>
+              <option value="pendente">Pendente</option>
+              <option value="em_andamento">Em andamento</option>
+              <option value="concluido">Concluido</option>
+              <option value="cancelado">Cancelado</option>
+            </select>
+            <input type="text" id="filtroBusca" class="input-busca" placeholder="Buscar por nome, cliente ou dev...">
+          </div>
+          <div class="tabela-wrap">
+            <table class="tabela" id="tabelaSistemas">
+              <thead><tr><th>Sistema</th><th>Servico</th><th>Cliente</th><th>Dev</th><th>Valor</th><th>Comissao (15%)</th><th>Status</th><th>Prazo</th><th>Acoes</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- FINANCEIRO -->
+        <section id="sec-financeiro" class="oculto">
+          <div class="sec-header">
+            <h1>Financeiro</h1>
+            <p class="sec-sub">Receitas, comissoes e detalhamento</p>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi kpi-azul">
+              <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+              <div class="kpi-info"><span class="kpi-label">Faturamento Bruto</span><span class="kpi-valor" id="finBruto">R$ 0,00</span></div>
+            </div>
+            <div class="kpi kpi-verde">
+              <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg></div>
+              <div class="kpi-info"><span class="kpi-label">Receita Dono (15%)</span><span class="kpi-valor" id="finDono">R$ 0,00</span></div>
+            </div>
+            <div class="kpi kpi-amarelo">
+              <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+              <div class="kpi-info"><span class="kpi-label">Pago aos Devs (85%)</span><span class="kpi-valor" id="finDevs">R$ 0,00</span></div>
+            </div>
+            <div class="kpi kpi-roxo">
+              <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+              <div class="kpi-info"><span class="kpi-label">Ticket Medio</span><span class="kpi-valor" id="finTicket">R$ 0,00</span></div>
+            </div>
+          </div>
+          <div class="card" style="margin-top:20px;">
+            <div class="card-titulo">Detalhamento por Projeto</div>
+            <div class="tabela-wrap">
+              <table class="tabela" id="tabelaFinanceiro">
+                <thead><tr><th>Sistema</th><th>Cliente</th><th>Dev</th><th>Valor Total</th><th>Dono (15%)</th><th>Dev (85%)</th><th>Status</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- DEVS -->
+        <!-- SAQUES -->
+        <section id="sec-saques" class="oculto">
+          <div class="sec-header">
+            <h1>Saques</h1>
+            <p class="sec-sub">Pedidos de retirada dos desenvolvedores. Pague pelo PIX/conta informada e marque como pago.</p>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi kpi-amarelo"><div class="kpi-info"><span class="kpi-label">Pendentes</span><span class="kpi-valor" id="saqPendente">R$ 0,00</span></div></div>
+            <div class="kpi kpi-verde"><div class="kpi-info"><span class="kpi-label">Total pago aos devs</span><span class="kpi-valor" id="saqPago">R$ 0,00</span></div></div>
+          </div>
+          <div class="tabela-wrap" style="margin-top:20px">
+            <table class="tabela" id="tabelaSaques">
+              <thead><tr><th>Dev</th><th>Valor</th><th>Destino</th><th>Solicitado em</th><th>Status</th><th>Acoes</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="sec-devs" class="oculto">
+          <div class="sec-header">
+            <h1>Desenvolvedores</h1>
+            <p class="sec-sub">Todos os devs cadastrados na plataforma</p>
+          </div>
+          <div class="tabela-wrap">
+            <table class="tabela" id="tabelaDevs">
+              <thead><tr><th>Nome</th><th>E-mail</th><th>Experiencia</th><th>Projetos</th><th>Ganhos (85%)</th><th>Status</th><th>Acoes</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- CLIENTES -->
+        <section id="sec-clientes" class="oculto">
+          <div class="sec-header">
+            <h1>Clientes</h1>
+            <p class="sec-sub">Todos os clientes da plataforma</p>
+          </div>
+          <div class="tabela-wrap">
+            <table class="tabela" id="tabelaClientes">
+              <thead><tr><th>Nome</th><th>E-mail</th><th>Telefone</th><th>Projetos</th><th>Gasto Total</th><th>Desde</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- AVALIACOES -->
+        <section id="sec-avaliacoes" class="oculto">
+          <div class="sec-header">
+            <h1>Avaliacoes</h1>
+            <p class="sec-sub">Todas as avaliacoes dos clientes</p>
+          </div>
+          <div class="kpi-grid" style="margin-bottom:20px;">
+            <div class="kpi kpi-laranja">
+              <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+              <div class="kpi-info"><span class="kpi-label">Media Geral</span><span class="kpi-valor" id="avalMedia">0,0</span></div>
+            </div>
+            <div class="kpi kpi-verde">
+              <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+              <div class="kpi-info"><span class="kpi-label">Total Avaliacoes</span><span class="kpi-valor" id="avalTotal">0</span></div>
+            </div>
+          </div>
+          <div id="listaAvaliacoes" class="lista-aval"></div>
+        </section>
+
+        <!-- CONFIG -->
+        <section id="sec-config" class="oculto">
+          <div class="sec-header">
+            <h1>Configuracoes</h1>
+            <p class="sec-sub">Ajustes da plataforma</p>
+          </div>
+          <div class="card">
+            <div class="card-titulo">Comissao da Plataforma</div>
+            <div class="config-row">
+              <label>Porcentagem atual:</label>
+              <div class="config-valor">
+                <input type="number" id="cfgComissao" value="15" min="1" max="50" step="1">
+                <span>%</span>
+                <button class="btn-primario btn-mini" id="btnSalvarComissao">Salvar</button>
+              </div>
+              <p class="config-desc">Essa porcentagem e descontada do valor de cada projeto. O dev recebe o restante.</p>
+            </div>
+          </div>
+          <div class="card" style="margin-top:16px;">
+            <div class="card-titulo">Login do Proprietario</div>
+            <p class="config-desc">E-mail: saquaos7@gmail.com</p>
+            <p class="config-desc">Para alterar a senha, entre em contato com o administrador do Firebase.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL DETALHES OS -->
+  <div id="modalOS" class="modal-overlay oculto">
+    <div class="modal">
+      <h3 id="modalTitulo"></h3>
+      <div id="modalCorpo"></div>
+      <div class="modal-btns">
+        <button class="btn-secundario" onclick="document.getElementById('modalOS').classList.add('oculto')">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CONFIRMAR BLOQUEIO -->
+  <div id="modalBloquear" class="modal-overlay oculto">
+    <div class="modal" style="max-width:420px; text-align:center;">
+      <div class="confirma-icone" style="background:rgba(239,68,68,.14); border-color:rgba(239,68,68,.35); color:#f87171; margin:0 auto;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+      </div>
+      <h3 id="bloqTitulo">Bloquear Desenvolvedor</h3>
+      <p id="bloqTexto" class="confirma-texto"></p>
+      <div class="modal-btns confirma-btns">
+        <button class="btn-secundario btn-grande" onclick="document.getElementById('modalBloquear').classList.add('oculto')">Cancelar</button>
+        <button class="btn-primario btn-grande" id="btnConfirmarBloq" style="background:#dc2626;">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+    <!-- MODAL SAQUE -->
+  <div class="modal-overlay oculto" id="modalSaque">
+    <div class="modal">
+      <h3 id="saqueTitulo">Saque</h3>
+      <div id="saqueCorpo" class="modal-corpo"></div>
+      <textarea id="saqueMotivo" class="saque-motivo oculto" rows="2" maxlength="200" placeholder="Motivo da recusa (o dev vai ver)"></textarea>
+      <div class="modal-btns">
+        <button class="btn-secundario" id="saqueFechar" type="button">Fechar</button>
+        <button class="btn-perigo" id="saqueRecusar" type="button">Recusar</button>
+        <button class="btn-primario" id="saquePagar" type="button">Marcar como pago</button>
+      </div>
+    </div>
+  </div>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>

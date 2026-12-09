@@ -4,10 +4,15 @@
     "ignore": [
       "firebase.json",
       "**/.*",
-      "**/node_modules/**"
-    ],
-    "rewrites": [
-      { "source": "/adm/**", "destination": "/adm/index.html" }
+      "**/node_modules/**",
+      "firestore.rules",
+      "storage.rules"
     ]
+  },
+  "storage": {
+    "rules": "storage.rules"
+  },
+  "firestore": {
+  "rules": "firestore.rules"
   }
 }

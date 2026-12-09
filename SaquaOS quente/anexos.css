@@ -1,0 +1,34 @@
+/* Anexos do chat (fotos, arquivos, pastas) — usado em /dev e /cliente */
+.chat-input-area.com-anexos { position: relative; }
+.anexo-wrap { position: relative; display: flex; align-items: flex-end; }
+.oculto { display: none !important; }
+.chat-input-area .btn-anexo { width: 42px; height: 42px; padding: 0; border-radius: 8px; background: #1e2537; border: 1px solid #2d3748; color: #94a3b8; display: flex; align-items: center; justify-content: center; font-weight: 400; }
+.chat-input-area .btn-anexo:hover { background: #2d3748; color: #fff; }
+.chat-input-area .btn-anexo svg { width: 20px; height: 20px; }
+.anexo-menu { position: absolute; bottom: 50px; left: 0; z-index: 30; min-width: 190px; padding: 6px; background: #161b27; border: 1px solid #2d3748; border-radius: 12px; box-shadow: 0 12px 34px rgba(0,0,0,.55); display: flex; flex-direction: column; gap: 2px; }
+.chat-input-area .anexo-menu button { background: transparent; color: #e2e8f0; padding: 10px 12px; border-radius: 8px; text-align: left; font-weight: 500; font-size: 14px; display: flex; align-items: center; gap: 10px; }
+.chat-input-area .anexo-menu button:hover { background: #1e2537; }
+
+.anexos-tray { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 12px; background: #0f1117; border: 1px solid #1e2537; border-radius: 10px; margin-bottom: 10px; }
+.anexo-chip { display: flex; align-items: center; gap: 9px; max-width: 100%; padding: 6px 8px 6px 6px; background: #161b27; border: 1px solid #2d3748; border-radius: 10px; }
+.anexo-chip img { width: 38px; height: 38px; object-fit: cover; border-radius: 7px; }
+.chip-ico { width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; font-size: 20px; background: #1e2537; border-radius: 7px; }
+.chip-info { display: flex; flex-direction: column; min-width: 0; max-width: 170px; }
+.chip-info b { font-size: 12.5px; color: #e2e8f0; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chip-info small { font-size: 11px; color: #64748b; }
+.chat-input-area .chip-x, .chip-x { background: transparent; border: none; color: #94a3b8; font-size: 20px; line-height: 1; padding: 2px 6px; cursor: pointer; border-radius: 6px; font-family: inherit; }
+.chip-x:hover { color: #fc8181; background: #2d1b1b; }
+.anexos-prog { flex-basis: 100%; height: 4px; background: #1e2537; border-radius: 999px; overflow: hidden; }
+.anexos-prog > div { height: 100%; width: 0; background: #2563eb; transition: width .2s; }
+
+.msg-anexos { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+.anexo-img img { display: block; max-width: 260px; width: 100%; max-height: 260px; object-fit: cover; border-radius: 10px; border: 1px solid rgba(255,255,255,.08); }
+.anexo-video { max-width: 280px; width: 100%; border-radius: 10px; background: #000; }
+.anexo-arq { display: flex; align-items: center; gap: 10px; padding: 9px 11px; background: rgba(0,0,0,.25); border: 1px solid rgba(255,255,255,.08); border-radius: 10px; text-decoration: none; color: inherit; min-width: 210px; }
+.anexo-arq:hover { background: rgba(0,0,0,.4); }
+.anexo-ico { font-size: 22px; }
+.anexo-info { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.anexo-info b { font-size: 13px; font-weight: 600; color: #e2e8f0; word-break: break-all; }
+.anexo-info small { font-size: 11px; color: #94a3b8; }
+.anexo-baixar { color: #6c8cff; font-size: 15px; }
+@media (max-width: 540px) { .chip-info { max-width: 120px; } .anexo-img img { max-width: 100%; } }
