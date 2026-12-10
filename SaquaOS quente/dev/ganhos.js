@@ -52,6 +52,8 @@ export async function iniciarGanhos(c) {
 
 export function atualizarGanhos(lista) { meus = lista || []; if (ctx) render(); }
 
+// calcula os ganhos dos projetos concluidos, os valores
+// a receber e o saldo disponivel após descontar os saques.
 function calc() {
   const concluidos = meus.filter(o => o.status === "concluido");
   const andamento = meus.filter(o => o.status === "em_andamento");
