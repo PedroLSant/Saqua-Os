@@ -78,7 +78,9 @@ export function calcularOrcamento({ servico, funcionalidades = [], personalizado
     prazoDias
   };
 }
-
+// simula o parcelamento ulitilizando a taxa de juros informada.
+//calcula o valor de cada parcela, o total final e os juros.
+// pagamento em parcela única não possuem acréscimos 
 /* Parcela com juros compostos (tabela Price). n = 1 não tem juros. */
 export function simularParcelas(total, n, taxa) {
   if (n <= 1) return { parcela: arred2(total), totalFinal: arred2(total), juros: 0 };
