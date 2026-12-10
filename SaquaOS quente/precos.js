@@ -55,6 +55,9 @@ export function precoFuncionalidade(nome) {
 }
 
 /* Calcula tudo a partir do que o cliente pediu. */
+//calcule o orçamento do sistema considerando o serviço,
+// as funcionalidades adicionais e o plano escolhido.
+// também estima o prazo de entrega do projeto.
 export function calcularOrcamento({ servico, funcionalidades = [], personalizados = [], premium = false }) {
   const base = TIPOS[servico] ?? TIPOS["Outro"];
   const funcs = funcionalidades.map(nome => ({ nome, valor: precoFuncionalidade(nome) }));
