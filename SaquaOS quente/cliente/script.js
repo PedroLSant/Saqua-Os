@@ -75,6 +75,9 @@ if (location.hash.length > 1) irParaAba(location.hash.slice(1));
 /* ===================================================
    PEDIDO ATUAL
 =================================================== */
+// Consulta os pedidos do cliente no firestore em tempo real.
+// Atualiza o status, prazo, valor e desenvolvedor responsavel
+// pelo projeto na interface do usuario.
 function inicializarPedido() {
   const q = query(
     collection(db, "ordens_servico"),
