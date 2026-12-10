@@ -45,7 +45,8 @@ async function concluirCadastro(destino) {
   await new Promise(r => setTimeout(r, 1500));
   window.location.href = destino;
 }
-
+// consulta o perfil do usuario no firebase e direciona.
+// para a pagina correspondente ao seu tipo de conta.
 async function redirecionarPorRole(uid) {
   const snap = await getDoc(doc(db, "usuarios", uid));
   const role = snap.exists() ? snap.data().role : "cliente";
