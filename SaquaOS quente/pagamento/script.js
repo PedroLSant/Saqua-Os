@@ -173,6 +173,8 @@ function dataPrazo(dias) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 
+// registrar a ordem de serviço no firestore e calcular
+// a divisão do valor entre a plataforma e o desenvolvedor. 
 async function criarOrdem() {
   const c = calcular();
 
