@@ -399,6 +399,10 @@ function mostrarFeedback(msg, tipo) {
    AVALIAÇÃO DO DESENVOLVEDOR
    Estrelas + aspectos + motivo. Um documento por pedido (id = osId).
 =================================================== */
+
+// verefica se o cliente já avaliou a ordem de serviço
+// evitando que uma nova avaliação seja solicitada
+// para um projeto anteriormente avaliado.
 let notaSelecionada = 0;
 const estrelas = document.querySelectorAll(".estrela");
 const notaTextos = ["", "Péssimo", "Ruim", "Regular", "Bom", "Excelente!"];
