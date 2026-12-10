@@ -156,6 +156,8 @@ $("mpAceitar").addEventListener("click", async () => {
   }
 });
 
+// utiliza uma transação do firestore para impedir que dois desenvolvedores aceitem o mesmo projeto.
+// vincula o desenvolvedor a ordem e inicia o chat com o cliente.
 /* Aceite em transação: se dois devs clicarem juntos, só um consegue. */
 async function aceitarProjeto(osId) {
   const osRef = doc(db, "ordens_servico", osId);
