@@ -279,6 +279,8 @@ function pedirConclusao(id) {
   $("modalConcluir").classList.remove("oculto");
   $("mcConfirmar").focus();
 }
+// gerencia a conclusão da ordem de serviço  pelo desenvolvedor. atualiza o status do projeto, registra a entrega e incrementa  as 
+// estatisticas da plataforma em uma operação em lote. também tenta notificar o cliente pelo chat.
 function fecharModalConcluir() { $("modalConcluir").classList.add("oculto"); concluirId = null; }
 $("mcCancelar").addEventListener("click", fecharModalConcluir);
 $("modalConcluir").addEventListener("click", (e) => { if (e.target.id === "modalConcluir") fecharModalConcluir(); });
