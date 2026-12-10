@@ -227,7 +227,9 @@ function mostrarConfirmacao() {
   $("etapaConfirmacao").classList.remove("oculto");
   window.scrollTo(0, 0);
 }
-
+// controla o fluxo simulado de confirmação do pagamento.
+//evita acionamentos simuntaneos, registra a ordem de serviço
+// e apresenta o resultado do processamento ao usuário.
 /* Tela de carregando -> "Pagamento Confirmado!" */
 async function finalizarPagamento(botao, textoOriginal) {
   if (pagando) return;
