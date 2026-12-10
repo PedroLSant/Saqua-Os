@@ -26,6 +26,10 @@ service cloud.firestore {
     }
 
     // ---------- pedidos ----------
+    // define as permições de acesso as ordens de serviço.
+    // RESTRINGE A VISUALIZAÇÃO E ALTERAÇÕES dos pedidos conforme 
+    // o perfil do usuario, seu vinculo com o projeto e o status
+    // atual da ordem de serviço
     match /ordens_servico/{osId} {
       allow read: if signedIn() && (
         isAdmin() ||
