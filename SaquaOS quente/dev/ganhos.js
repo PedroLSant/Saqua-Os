@@ -169,7 +169,10 @@ async function salvarBanco(e) {
   }
   btn.disabled = false;
 }
-
+// valida os dados bancarios, o saldo disponivel e o valor
+// minimo permitido para solicitar um saque.
+// verifica também se existe outra solicitação pendente
+// antes os registrar o pedido no banco de dados.
 async function pedirSaque(e) {
   e.preventDefault();
   const c = calc();
