@@ -438,7 +438,9 @@ function abrirAvaliacao(os) {
   const b = $av("btnEnviarAvaliacao"); b.textContent = "Enviar Avaliação"; b.disabled = false;
   $av("modalAvaliacao").classList.remove("oculto");
 }
-
+// valida a nota e o comentario informado pela cliente.
+// avaliações de até tres estrelas exigem uma justificativa
+// com pelo menos dez caracteres
 estrelas.forEach(e => {
   e.addEventListener("click", () => {
     notaSelecionada = parseInt(e.dataset.nota);
