@@ -31,6 +31,9 @@ function tamanhoTxt(b) {
 const seguro = (u) => { try { const x = new URL(u); return x.protocol === "https:" && x.hostname.endsWith("googleapis.com"); } catch (_) { return false; } };
 
 /* Escuta as mensagens de um projeto. Retorna a função para parar de escutar. */
+// monitora as mensagens de ordem de serviços em tempo real,
+// organizando as cronologicamente para manter a comunicaçao
+// entre cliente e desenvolvedor atualizada.
 export function ouvirMensagens(db, osId, callback) {
   const q = query(collection(db, "chats_os", osId, "mensagens"), orderBy("timestamp", "asc"));
   return onSnapshot(q, (snap) => callback(snap.docs.map(d => ({ id: d.id, ...d.data() }))),
