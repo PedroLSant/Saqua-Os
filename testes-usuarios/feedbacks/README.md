@@ -4,6 +4,8 @@ Os registros abaixo foram transcritos a partir do PDF `DOC-20261210-WA0006.pdf`,
 
 ## Versão A — entrevista em 09/12
 
+**Captura da interface:** ![Landing page do SaquaOS — versão A](../imagens/versao-a/saquaos-versao-a.png)
+
 ### Roberto Kleber
 
 **Imagem:** [`roberto-kleber.jpg`](../imagens/versao-a/roberto-kleber.jpg)
@@ -34,6 +36,8 @@ Os registros abaixo foram transcritos a partir do PDF `DOC-20261210-WA0006.pdf`,
 - Melhorar a organização do site e remover do dashboard as abas consideradas irrelevantes.
 
 ## Versão B — entrevista em 10/12
+
+**Captura da interface:** ![Dashboard do SaquaOS com projetos em cartões — versão B](../imagens/versao-b/saquaos-versao-b.png)
 
 ### Ricardo Benedito
 
