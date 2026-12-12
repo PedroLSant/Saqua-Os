@@ -4,6 +4,7 @@ Esta pasta organiza o planejamento e os registros dos testes com usuários do Sa
 
 ## Estrutura
 
+- [`resultados.html`](resultados.html) — página visual com os resultados das entrevistas A e B.
 - [`entrevistas/`](entrevistas/) — roteiros e registros das entrevistas.
 - [`usabilidade/`](usabilidade/) — planejamento, execução e resultados do teste de usabilidade.
 - [`ab/`](ab/) — definição, execução e análise do teste A/B.
