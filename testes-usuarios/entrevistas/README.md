@@ -4,6 +4,13 @@
 
 Registrar entrevistas realizadas com participantes do SaquaOS, sem inferir respostas não documentadas.
 
+## Registro das entrevistas
+
+- **Entrevista A:** realizada em 09/12.
+- **Entrevista B:** realizada em 10/12.
+- **Duração:** entre 10 e 30 minutos.
+- **Autorização de documentos:** não foi solicitada ao professor. A autorização foi feita pessoalmente, com testemunhas visuais e fotos.
+
 ## Roteiro básico
 
 1. Apresentação do estudo e pedido de consentimento.
@@ -17,33 +24,33 @@ Registrar entrevistas realizadas com participantes do SaquaOS, sem inferir respo
 
 | Participante | Associação informada | Entrevista realizada | Data | Consentimento |
 |---|---|---|---|---|
-| Eduardo Galeano | Versão A | Pendente de confirmação documental | Pendente | Pendente |
-| Roberto Kleber | Versão A | Pendente de confirmação documental | Pendente | Pendente |
-| Ricardo Benedito | Versão B | Pendente de confirmação documental | Pendente | Pendente |
-| Ellen Meza | Versão B | Pendente de confirmação documental | Pendente | Pendente |
+| Eduardo Galeano | Versão A | Entrevista A | 09/12 | Autorizado pessoalmente, com testemunhas visuais e fotos |
+| Roberto Kleber | Versão A | Entrevista A | 09/12 | Autorizado pessoalmente, com testemunhas visuais e fotos |
+| Ricardo Benedito | Versão B | Entrevista B | 10/12 | Autorizado pessoalmente, com testemunhas visuais e fotos |
+| Ellen Meza | Versão B | Entrevista B | 10/12 | Autorizado pessoalmente, com testemunhas visuais e fotos |
 
 ## Registro por participante
 
 ### Eduardo Galeano
 
-- **Duração:** Pendente
+- **Duração:** Entre 10 e 30 minutos
 - **Respostas:** A preencher somente com o registro original.
 - **Observações:** Nenhuma síntese adicional foi criada neste documento.
 
 ### Roberto Kleber
 
-- **Duração:** Pendente
+- **Duração:** Entre 10 e 30 minutos
 - **Respostas:** A preencher somente com o registro original.
 - **Observações:** Nenhuma síntese adicional foi criada neste documento.
 
 ### Ricardo Benedito
 
-- **Duração:** Pendente
+- **Duração:** Entre 10 e 30 minutos
 - **Respostas:** A preencher somente com o registro original.
 - **Observações:** Nenhuma síntese adicional foi criada neste documento.
 
 ### Ellen Meza
 
-- **Duração:** Pendente
+- **Duração:** Entre 10 e 30 minutos
 - **Respostas:** A preencher somente com o registro original.
 - **Observações:** Nenhuma síntese adicional foi criada neste documento.
