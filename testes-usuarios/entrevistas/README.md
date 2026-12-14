@@ -1,56 +1,23 @@
-# Entrevistas com Usuários
+# Entrevistas com usuários
 
-## Objetivo
+## Registro confirmado
 
-Registrar entrevistas realizadas com participantes do SaquaOS, sem inferir respostas não documentadas.
+| Data | Interface registrada |
+|---|---|
+| 09/12 | Versão A — landing page do SaquaOS |
+| 10/12 | Versão B — dashboard SaquaOS com projetos em cartões |
 
-## Registro das entrevistas
-
-- **Entrevista A:** realizada em 09/12.
-- **Entrevista B:** realizada em 10/12.
-- **Duração:** entre 10 e 30 minutos.
-- **Autorização de documentos:** não foi solicitada ao professor. A autorização foi feita pessoalmente, com testemunhas visuais e fotos.
-
-## Roteiro básico
-
-1. Apresentação do estudo e pedido de consentimento.
-2. Pergunta sobre a experiência atual com solicitação de sistemas.
-3. Perguntas sobre entendimento dos campos existentes.
-4. Perguntas sobre dificuldade, clareza e confiança.
-5. Impressões sobre a alternativa apresentada.
-6. Encerramento e autorização para uso dos registros.
+As entrevistas duraram entre 10 e 30 minutos. As fontes disponíveis não informam a duração de cada entrevista nem relacionam participantes individuais às versões A e B.
 
 ## Participantes
 
-| Participante | Associação informada | Entrevista realizada | Data | Consentimento |
-|---|---|---|---|---|
-| Eduardo Galeano | Versão A | Entrevista A | 09/12 | Autorizado pessoalmente, com testemunhas visuais e fotos |
-| Roberto Kleber | Versão A | Entrevista A | 09/12 | Autorizado pessoalmente, com testemunhas visuais e fotos |
-| Ricardo Benedito | Versão B | Entrevista B | 10/12 | Autorizado pessoalmente, com testemunhas visuais e fotos |
-| Ellen Meza | Versão B | Entrevista B | 10/12 | Autorizado pessoalmente, com testemunhas visuais e fotos |
+- Roberto Kleber
+- Eduardo Galeano
+- Ricardo Benedito
+- Ellen Meza
 
-## Registro por participante
+O documento de avaliação contém comentários individuais, registrados em [`../feedbacks/README.md`](../feedbacks/README.md). Não há transcrição de respostas a um roteiro ou registro de tarefas por participante nas fontes recebidas; este documento não os presume.
 
-### Eduardo Galeano
+## Autorização
 
-- **Duração:** Entre 10 e 30 minutos
-- **Respostas:** A preencher somente com o registro original.
-- **Observações:** Nenhuma síntese adicional foi criada neste documento.
-
-### Roberto Kleber
-
-- **Duração:** Entre 10 e 30 minutos
-- **Respostas:** A preencher somente com o registro original.
-- **Observações:** Nenhuma síntese adicional foi criada neste documento.
-
-### Ricardo Benedito
-
-- **Duração:** Entre 10 e 30 minutos
-- **Respostas:** A preencher somente com o registro original.
-- **Observações:** Nenhuma síntese adicional foi criada neste documento.
-
-### Ellen Meza
-
-- **Duração:** Entre 10 e 30 minutos
-- **Respostas:** A preencher somente com o registro original.
-- **Observações:** Nenhuma síntese adicional foi criada neste documento.
+Não foi solicitada autorização de documentos ao professor. A autorização foi feita pessoalmente, com testemunhas visuais e fotos.

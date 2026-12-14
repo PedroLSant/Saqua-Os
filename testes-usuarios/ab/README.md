@@ -1,46 +1,12 @@
-# Teste A/B
+# Registro das interfaces A e B
 
-## Funcionalidade comparada
+Este diretório registra as duas interfaces apresentadas nas avaliações:
 
-O teste compara duas apresentações da funcionalidade real de solicitação de sistema em `SaquaOS quente/sistema/sistema.html`.
+| Versão | Data informada | Captura |
+|---|---|---|
+| A | 09/12 | Landing page do SaquaOS — [`imagem`](../imagens/versao-a/saquaos-versao-a.png) |
+| B | 10/12 | Dashboard SaquaOS com projetos em cartões — [`imagem`](../imagens/versao-b/saquaos-versao-b.png) |
 
-## Versão A — formulário atual
+As entrevistas duraram entre 10 e 30 minutos, e a média de satisfação informada foi 8. O documento de feedback não informa qual participante avaliou cada versão; portanto, nem os comentários nem a média podem ser distribuídos entre A e B, e as evidências não permitem concluir que uma versão foi melhor que a outra.
 
-A versão A é o formulário vertical já implementado no SaquaOS:
-
-- seleção do tipo de sistema;
-- nome do sistema;
-- descrição;
-- funcionalidades por checkboxes;
-- pedido personalizado.
-
-### Identidade da versão A
-
-- estilo escuro;
-- superfícies translúcidas;
-- cantos arredondados;
-- azul principal `#6c8cff`.
-
-## Versão B — alternativa em cartões
-
-A versão B é uma apresentação alternativa planejada em cartões, no mesmo estilo visual, mantendo os mesmos campos e informações da versão A. B não é uma implementação nova no sistema e não altera a funcionalidade existente.
-
-## Participantes confirmados pelo solicitante
-
-| Participante | Versão |
-|---|---|
-| Eduardo Galeano | A |
-| Roberto Kleber | A |
-| Ricardo Benedito | B |
-| Ellen Meza | B |
-
-## Dados ainda pendentes
-
-- data e duração de cada sessão;
-- tarefas aplicadas a cada participante;
-- tempos por tarefa;
-- erros e dificuldades observadas;
-- preferência declarada;
-- consentimento;
-- capturas das versões A e B;
-- análise comparativa.
+Os comentários individuais estão em [`../feedbacks/README.md`](../feedbacks/README.md); a síntese qualitativa está em [`../usabilidade/resultados.md`](../usabilidade/resultados.md).

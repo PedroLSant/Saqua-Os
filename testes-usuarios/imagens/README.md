@@ -1,27 +1,17 @@
-# Capturas das Versões A e B
+# Índice das imagens
 
-Este diretório reserva o espaço para capturas visuais do teste A/B.
+## Capturas das interfaces
 
-## Capturas da interface e fotos dos participantes
+- [`versao-a/saquaos-versao-a.png`](versao-a/saquaos-versao-a.png) — landing page do SaquaOS registrada na avaliação de 09/12.
+- [`versao-b/saquaos-versao-b.png`](versao-b/saquaos-versao-b.png) — dashboard SaquaOS com projetos em cartões, registrado na avaliação de 10/12.
 
-As capturas de tela das interfaces foram fornecidas pelo usuário. As fotografias dos participantes foram extraídas do PDF anexado `DOC-20261210-WA0006.pdf`. Os arquivos estão separados por versão; as capturas da interface não substituem as fotos dos participantes.
+## Fotos dos participantes
 
-### Versão A — entrevista em 09/12
+As fotos provenientes do PDF de avaliação de usuários `DOC-20261210-WA0006.pdf` ficam juntas em [`participantes/`](participantes/), sem divisão por versão:
 
-- [`versao-a/saquaos-versao-a.png`](versao-a/saquaos-versao-a.png) — landing page do SaquaOS.
-- [`versao-a/roberto-kleber.jpg`](versao-a/roberto-kleber.jpg) — fotografia de Roberto Kleber.
-- [`versao-a/eduardo-galeano.jpg`](versao-a/eduardo-galeano.jpg) — fotografia de Eduardo Galeano.
+- [`participantes/roberto-kleber.jpg`](participantes/roberto-kleber.jpg)
+- [`participantes/eduardo-galeano.jpg`](participantes/eduardo-galeano.jpg)
+- [`participantes/ricardo-benedito.jpg`](participantes/ricardo-benedito.jpg)
+- [`participantes/ellen-meza.jpg`](participantes/ellen-meza.jpg)
 
-### Versão B — entrevista em 10/12
-
-- [`versao-b/saquaos-versao-b.png`](versao-b/saquaos-versao-b.png) — dashboard do SaquaOS com projetos em cartões.
-- [`versao-b/ricardo-benedito.jpg`](versao-b/ricardo-benedito.jpg) — fotografia de Ricardo Benedito.
-- [`versao-b/ellen-meza.jpg`](versao-b/ellen-meza.jpg) — fotografia de Ellen Meza.
-
-## Regras
-
-- não alterar imagens existentes sem uma nova fonte;
-- não adicionar dados reais de participantes às imagens;
-- manter uma captura por estado da interface;
-- registrar data, dispositivo e contexto de cada imagem;
-- preservar a identidade visual do projeto.
+As fontes não associam os participantes a uma versão específica.

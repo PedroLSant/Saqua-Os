@@ -1,37 +1,25 @@
-# Resultados do Teste de Usabilidade
+# Síntese dos resultados qualitativos
 
-**Estado:** sessões realizadas; dados quantitativos e análise ainda pendentes.
+## Indicadores informados
 
-## Resumo
+- **Satisfação média:** 8.
+- **Duração das entrevistas:** entre 10 e 30 minutos.
+- **Tempo médio por tarefa:** não calculável com os dados disponíveis; não há tempos individuais por tarefa.
 
-Não foram registrados neste worktree resultados quantitativos suficientes para uma conclusão sobre usabilidade.
+## Percepções positivas
 
-## Participantes
+Os participantes valorizaram a simplicidade e a facilidade de entendimento. A proposta foi considerada intuitiva e o site, descritivo.
 
-| Participante | Versão | Concluiu todas as tarefas? | Tempo total | Erros | Comentários |
-|---|---|---|---|---|---|
-| Eduardo Galeano | A | Pendente | Pendente | Pendente | Pendente |
-| Roberto Kleber | A | Pendente | Pendente | Pendente | Pendente |
-| Ricardo Benedito | B | Pendente | Pendente | Pendente | Pendente |
-| Ellen Meza | B | Pendente | Pendente | Pendente | Pendente |
+## Oportunidades apontadas
 
-## Métricas
+- Melhorar a organização do dashboard e a visualização da interface.
+- Explicar melhor os modelos e projetos, com uma apresentação mais didática.
+- Mostrar opções de funcionalidades conforme o sistema escolhido.
+- Considerar projetos predefinidos, imagens de referência e a exibição de projetos concluídos.
+- Considerar mensagens automáticas, estimativas de atendimento e chatbot.
 
-- Taxa de conclusão: Pendente
-- Tempo médio por tarefa: Pendente
-- Quantidade média de erros: Pendente
-- Taxa de erro por tarefa: Pendente
-- Dificuldade percebida média: Pendente
-- Satisfação média: Pendente
+Os comentários completos, preservados por participante, estão em [`../feedbacks/README.md`](../feedbacks/README.md).
 
-## Observações qualitativas
+## Limites dos dados
 
-- Pendente de transcrição documental.
-
-## Análise
-
-- Pendente de dados e análise.
-
-## Evidências
-
-- Capturas: pendentes de adicionar em [`../imagens/`](../imagens/).
+As fontes não registram resultados de conclusão, tempos individuais por tarefa ou contagem de erros. A satisfação média é um dado agregado e não identifica qual participante avaliou a versão A ou B; assim, não é possível comparar as interfaces nem atribuir os comentários a uma delas.

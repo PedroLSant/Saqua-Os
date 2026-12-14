@@ -1,34 +1,21 @@
-# Resultados do Teste A/B
+# Resultados do registro A/B
 
-**Estado:** teste realizado; participantes A/B confirmados pelo solicitante; resultados quantitativos e análises pendentes.
+## Interfaces documentadas
 
-## Participantes confirmados
+- **Versão A — 09/12:** landing page do SaquaOS ([captura](../imagens/versao-a/saquaos-versao-a.png)).
+- **Versão B — 10/12:** dashboard SaquaOS com projetos em cartões ([captura](../imagens/versao-b/saquaos-versao-b.png)).
 
-| Participante | Versão aplicada |
-|---|---|
-| Eduardo Galeano | A |
-| Roberto Kleber | A |
-| Ricardo Benedito | B |
-| Ellen Meza | B |
+## O que os dados permitem concluir
 
-## Métricas
+Quatro participantes deram feedback individual. Em conjunto, os comentários valorizam simplicidade, facilidade de entendimento, proposta intuitiva e apresentação descritiva. As oportunidades recorrentes incluem organização do dashboard, visualização da interface e explicações de modelos e projetos. A síntese completa está em [`../usabilidade/resultados.md`](../usabilidade/resultados.md).
 
-| Métrica | Versão A | Versão B |
+## Indicadores registrados
+
+| Indicador | Resultado | Observação |
 |---|---|---|
-| Taxa de conclusão | Pendente | Pendente |
-| Tempo médio por tarefa | Pendente | Pendente |
-| Erros observados | Pendente | Pendente |
-| Dificuldade percebida | Pendente | Pendente |
-| Satisfação | Pendente | Pendente |
-| Preferência declarada | Pendente | Pendente |
+| Duração das entrevistas | 10 a 30 minutos | Intervalo informado; não há tempos individuais por tarefa para calcular uma média. |
+| Satisfação média | 8 | Valor agregado, sem atribuição a uma versão específica. |
 
-## Comparação qualitativa
+## Limite da comparação
 
-- Pontos observados na versão A: Pendente de registro.
-- Pontos observados na versão B: Pendente de registro.
-- Motivos de preferência: Pendente de registro.
-- Problemas encontrados em cada versão: Pendente de registro.
-
-## Conclusão
-
-Pendente. Nenhuma preferência ou superioridade deve ser concluída sem os dados das sessões.
+O documento de avaliação não identifica a versão testada por cada participante. Não é possível atribuir feedbacks ou a média de satisfação à versão A ou B, calcular métricas por versão ou apontar uma versão vencedora.

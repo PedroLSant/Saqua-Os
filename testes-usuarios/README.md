@@ -1,40 +1,27 @@
-# Testes com Usuários do SaquaOS
+# Avaliações de usuários do SaquaOS
 
-Esta pasta organiza o planejamento e os registros dos testes com usuários do SaquaOS. Os documentos devem registrar fatos observados, não resultados presumidos.
+Este diretório reúne as evidências disponíveis das entrevistas e dos testes com usuários. Além dos feedbacks qualitativos, a média de satisfação informada foi 8. Não há tempos individuais por tarefa para calcular um tempo médio.
 
-## Estrutura
+## Evidências confirmadas
 
-- [`resultados.html`](resultados.html) — página visual com os resultados das entrevistas A e B.
-- [`entrevistas/`](entrevistas/) — roteiros e registros das entrevistas.
-- [`usabilidade/`](usabilidade/) — planejamento, execução e resultados do teste de usabilidade.
-- [`ab/`](ab/) — definição, execução e análise do teste A/B.
-- [`feedbacks/`](feedbacks/) — registro consolidado dos feedbacks dos participantes.
-- [`imagens/`](imagens/) — instruções e espaço para capturas das versões A e B.
+- **09/12 — versão A:** captura da landing page do SaquaOS.
+- **10/12 — versão B:** captura do dashboard SaquaOS com projetos em cartões.
+- **Participantes:** Roberto Kleber, Eduardo Galeano, Ricardo Benedito e Ellen Meza.
+- **Duração:** entre 10 e 30 minutos por entrevista.
+- **Autorização:** não foi solicitada autorização de documentos ao professor. A autorização foi feita pessoalmente, com testemunhas visuais e fotos.
 
-## Escopo funcional
+As fontes não identificam qual versão cada participante avaliou. Por isso, os feedbacks são apresentados individualmente, sem associação à versão A ou B e sem comparação de desempenho entre as interfaces.
 
-Os testes podem utilizar o fluxo real de solicitação de sistema disponível em `SaquaOS quente/sistema/sistema.html`. Esse fluxo apresenta, em formulário vertical:
+## Fontes
 
-- seleção do tipo de sistema;
-- nome do sistema;
-- descrição;
-- funcionalidades por meio de checkboxes;
-- campo de pedido personalizado.
+- PDF de avaliação de usuários `DOC-20261210-WA0006.pdf` — comentários individuais, fotos e média de satisfação informada (8).
+- Capturas fornecidas pelo solicitante — landing page da versão A e dashboard com projetos em cartões da versão B.
 
-A identidade visual atual utiliza fundo escuro, superfícies translúcidas, cantos arredondados e azul `#6c8cff`.
+## Arquivos
 
-## Versões do teste A/B
-
-- **Versão A:** formulário vertical atual já existente no SaquaOS.
-- **Versão B:** alternativa planejada em apresentação de cartões, mantendo a mesma identidade visual e os mesmos campos da versão atual.
-
-A versão B não representa uma alteração já implementada no produto. Os testes não exigem alteração do sistema.
-
-## Participantes com associação informada
-
-| Participante | Versão |
-|---|---|
-| Eduardo Galeano | A |
-| Roberto Kleber | A |
-| Ricardo Benedito | B |
-| Ellen Meza | B |
+- [`resultados.html`](resultados.html) — página visual com as capturas e os feedbacks individuais.
+- [`feedbacks/README.md`](feedbacks/README.md) — registro detalhado dos comentários de cada participante.
+- [`entrevistas/README.md`](entrevistas/README.md) — datas, duração, autorização e escopo das entrevistas.
+- [`usabilidade/resultados.md`](usabilidade/resultados.md) — síntese qualitativa, sem métricas não documentadas.
+- [`ab/resultados.md`](ab/resultados.md) — registro das duas interfaces e dos limites da comparação.
+- [`imagens/README.md`](imagens/README.md) — índice das capturas das interfaces e fotos dos participantes.
