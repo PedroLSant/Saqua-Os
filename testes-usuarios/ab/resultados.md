@@ -9,9 +9,12 @@
 
 Quatro participantes deram feedback individual. Em conjunto, os comentários valorizam simplicidade, facilidade de entendimento, proposta intuitiva e apresentação descritiva. As oportunidades recorrentes incluem organização do dashboard, visualização da interface e explicações de modelos e projetos. A síntese completa está em [`../usabilidade/resultados.md`](../usabilidade/resultados.md).
 
-## Indicador agregado
+## Indicadores registrados
 
-A média de satisfação informada foi **8**. Como o documento não relaciona participantes e versões, esse resultado não pode ser atribuído à versão A ou B.
+| Indicador | Resultado | Observação |
+|---|---|---|
+| Duração das entrevistas | 10 a 30 minutos | Intervalo informado; não há tempos individuais por tarefa para calcular uma média. |
+| Satisfação média | 8 | Valor agregado, sem atribuição a uma versão específica. |
 
 ## Limite da comparação
 
