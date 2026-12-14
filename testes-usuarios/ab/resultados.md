@@ -13,9 +13,10 @@ Quatro participantes deram feedback individual. Em conjunto, os comentários val
 
 | Indicador | Resultado | Observação |
 |---|---|---|
+| Satisfação — versão A | 8 | Nota informada. |
+| Satisfação — versão B | 7,5 | Nota informada. |
 | Duração das entrevistas | 10 a 30 minutos | Intervalo informado; não há tempos individuais por tarefa para calcular uma média. |
-| Satisfação média | 8 | Valor agregado, sem atribuição a uma versão específica. |
 
 ## Limite da comparação
 
-O documento de avaliação não identifica a versão testada por cada participante. Não é possível atribuir feedbacks ou a média de satisfação à versão A ou B, calcular métricas por versão ou apontar uma versão vencedora.
+O documento de avaliação não identifica qual participante avaliou cada versão. Os feedbacks permanecem individuais e não são distribuídos entre A e B.
