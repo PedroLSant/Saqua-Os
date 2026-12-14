@@ -1,83 +1,57 @@
-# Feedback dos Participantes
+# Feedback dos participantes
 
-Os registros abaixo foram transcritos a partir do PDF `DOC-20261210-WA0006.pdf`, anexado à avaliação dos usuários. As imagens correspondentes estão separadas por versão em `../imagens/versao-a/` e `../imagens/versao-b/`.
+Os comentários abaixo foram registrados individualmente no PDF de avaliação de usuários `DOC-20261210-WA0006.pdf`. As entrevistas/testes ocorreram em 09/12 e 10/12 e duraram entre 10 e 30 minutos. Embora existam capturas da versão A (landing page, 09/12) e da versão B (dashboard com projetos em cartões, 10/12), o documento não informa qual participante avaliou cada versão. As fotos, portanto, ficam em uma pasta comum e não indicam associação com as interfaces.
 
-## Versão A — entrevista em 09/12
+## Roberto Kleber
 
-**Captura da interface:** ![Landing page do SaquaOS — versão A](../imagens/versao-a/saquaos-versao-a.png)
+![Foto de Roberto Kleber](../imagens/participantes/roberto-kleber.jpg)
 
-### Roberto Kleber
+**Percepção positiva:** considerou a proposta intuitiva e o site bem descritivo.
 
-**Imagem:** [`roberto-kleber.jpg`](../imagens/versao-a/roberto-kleber.jpg)
+**Sugestões:**
 
-**Feedback positivo:**
-
-- Considerou a proposta intuitiva e o site bem descritivo.
-
-**Pontos observados e sugestões de melhoria:**
-
-- Reduzir os espaços vazios e aumentar a altura do campo de descrição.
+- Reduzir espaços vazios e aumentar a altura do campo de descrição.
 - Estabelecer prioridade e limite de tempo para cada atendimento.
 - Adicionar mensagens automáticas e estimativas de tempo de atendimento.
-- Incluir perguntas sobre o feedback no próprio site.
+- Incluir perguntas sobre feedback no site.
 - Aumentar o valor mínimo para permitir parcelamento.
 - Tornar o dashboard mais intuitivo.
-- Disponibilizar projetos predefinidos para os clientes e exibir no site os projetos concluídos.
+- Disponibilizar projetos predefinidos e exibir projetos concluídos.
 
-### Eduardo Galeano
+## Eduardo Galeano
 
-**Imagem:** [`eduardo-galeano.jpg`](../imagens/versao-a/eduardo-galeano.jpg)
+![Foto de Eduardo Galeano](../imagens/participantes/eduardo-galeano.jpg)
 
-**Pontos observados e sugestões de melhoria:**
+**Sugestões:**
 
-- No login, depois de preencher o nome e pressionar Enter, direcionar o usuário diretamente para o campo de senha.
-- Corrigir os marcadores que aparecem em posições incorretas.
-- Considerar a implementação de um chatbot.
-- Melhorar a organização do site e remover do dashboard as abas consideradas irrelevantes.
+- Depois de preencher o nome no login e pressionar Enter, direcionar o usuário ao campo de senha.
+- Corrigir marcadores que aparecem em posições incorretas.
+- Considerar um chatbot.
+- Melhorar a organização do site e remover do dashboard abas consideradas irrelevantes.
 
-## Versão B — entrevista em 10/12
+## Ricardo Benedito
 
-**Captura da interface:** ![Dashboard do SaquaOS com projetos em cartões — versão B](../imagens/versao-b/saquaos-versao-b.png)
+![Foto de Ricardo Benedito](../imagens/participantes/ricardo-benedito.jpg)
 
-### Ricardo Benedito
+**Dificuldade observada e sugestões:**
 
-**Imagem:** [`ricardo-benedito.jpg`](../imagens/versao-b/ricardo-benedito.jpg)
-
-**Dificuldades observadas e sugestões de melhoria:**
-
-- Corrigir o erro em que, ao segurar ou arrastar a barra de rolagem, o conteúdo do site não aparece.
+- Corrigir o problema em que o conteúdo não aparece ao segurar ou arrastar a barra de rolagem.
 - Melhorar a visualização da interface.
 - Apresentar melhor os modelos disponíveis.
-- Mostrar as opções de funcionalidades de acordo com o sistema escolhido.
+- Mostrar opções de funcionalidades conforme o sistema escolhido.
 - Tornar a apresentação mais didática para pessoas com pouco conhecimento técnico.
 
-### Ellen Meza
+## Ellen Meza
 
-**Imagem:** [`ellen-meza.jpg`](../imagens/versao-b/ellen-meza.jpg)
+![Foto de Ellen Meza](../imagens/participantes/ellen-meza.jpg)
 
-**Feedback positivo:**
+**Percepção positiva:** considerou o site simples e fácil de entender.
 
-- Considerou o site simples e fácil de entender.
+**Sugestões:**
 
-**Pontos observados e sugestões de melhoria:**
-
-- Acrescentar imagens para que os clientes possam visualizar como o site ficará.
+- Acrescentar imagens para que clientes visualizem como o site ficará.
 - Explicar os projetos com mais detalhes.
 
-## Consentimento e duração
+## Autorização
 
-- A autorização de documentos não foi solicitada ao professor.
-- A autorização foi feita pessoalmente, com testemunhas visuais e fotos.
-- As entrevistas duraram entre 10 e 30 minutos.
-
-## Categorias sugeridas
-
-- compreensão;
-- clareza dos campos;
-- facilidade de preenchimento;
-- confiança;
-- aparência;
-- problemas encontrados;
-- sugestão de melhoria.
-
-Não transformar sugestões em resultados confirmados.
+Não foi solicitada autorização de documentos ao professor. A autorização foi feita pessoalmente, com testemunhas visuais e fotos.
